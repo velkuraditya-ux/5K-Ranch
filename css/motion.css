@@ -1,0 +1,67 @@
+/* Deer cursor. Hotspot sits on the nose. */
+html, body, a, button, label, summary, .shot, .chip {
+  cursor: url("../images/cursor-deer.png") 3 27, auto;
+}
+input, textarea, select { cursor: text; }
+
+.flock, .deer-track, .lodge-scene, .string-lights, .card-motion { pointer-events: none; }
+
+/* Birds */
+.flock { position: absolute; inset: 0; z-index: 2; overflow: hidden; color: #fff; }
+.hero.is-paused .bird, .hero.is-paused .wing { animation-play-state: paused; }
+.bird { position: absolute; width: 4.2rem; height: auto; animation: fly 22s linear infinite; }
+.bird.b1 { top: 7%; width: 3rem; animation-duration: 24s; }
+.bird.b2 { top: 13%; width: 2.1rem; animation-duration: 18s; animation-delay: -8s; opacity: 0.8; }
+.bird.b3 { top: 4%; width: 2.4rem; animation-duration: 28s; animation-delay: -14s; opacity: 0.7; }
+.wing { transform-box: fill-box; animation: flap 0.55s ease-in-out infinite alternate; }
+.wing.l { transform-origin: right center; }
+.wing.r { transform-origin: left center; }
+@keyframes fly { from { left: -15%; } to { left: 110%; } }
+@keyframes flap { to { transform: translateY(5px) rotate(-8deg); } }
+
+/* A deer crossing a path */
+.deer-track { position: relative; height: 6.2rem; overflow: hidden; color: var(--ink); }
+.deer-track::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.35rem; height: 2px; background: rgba(18, 24, 20, 0.22); }
+.buck { position: absolute; left: -10rem; bottom: 0.2rem; width: 8.2rem; height: auto; animation: trek 16s linear infinite; }
+@keyframes trek { to { left: calc(100% + 2rem); } }
+.leg { transform-box: fill-box; transform-origin: 50% 0%; animation: stride 0.42s ease-in-out infinite alternate; }
+.leg.b, .leg.d { animation-delay: -0.21s; }
+@keyframes stride { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+
+/* Cooking and a lodge lantern */
+.lodge-scene { display: flex; align-items: flex-end; gap: 1.4rem; margin-bottom: 1.2rem; color: var(--ink); }
+.cook { width: 7.5rem; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 0.28s ease-in-out infinite alternate; }
+.flame.f2 { animation-duration: 0.36s; animation-delay: -0.1s; }
+.puff { stroke: var(--ink-soft); fill: none; stroke-width: 2; stroke-linecap: round; opacity: 0; animation: rise 2.6s ease-in infinite; }
+.puff.p2 { animation-delay: -0.9s; }
+.puff.p3 { animation-delay: -1.7s; }
+@keyframes flicker { to { transform: scaleY(0.72) scaleX(1.12); } }
+@keyframes rise { 0% { transform: translateY(8px); opacity: 0; } 25% { opacity: 0.7; } 100% { transform: translateY(-22px); opacity: 0; } }
+.lantern { position: relative; width: 2.4rem; height: 3.4rem; margin-bottom: 0.4rem; }
+.lantern .glow { position: absolute; inset: 0.2rem 0.15rem 0.7rem; background: #e7c56a; border-radius: 0.35rem 0.35rem 0.5rem 0.5rem; animation: glow 1.6s ease-in-out infinite alternate; box-shadow: 0 0 18px rgba(231, 197, 106, 0.85); }
+.lantern .cap, .lantern .base { position: absolute; left: 0.35rem; right: 0.35rem; height: 0.35rem; background: var(--ink); border-radius: 2px; }
+.lantern .cap { top: 0; }
+.lantern .base { bottom: 0.15rem; }
+@keyframes glow { to { opacity: 0.55; box-shadow: 0 0 8px rgba(231, 197, 106, 0.4); } }
+
+/* Venue string lights */
+.string-lights { display: flex; justify-content: space-between; gap: 0.4rem; margin: -1.5rem 0 1.6rem; padding-top: 0.2rem; }
+.string-lights span { width: 0.7rem; height: 0.9rem; border-radius: 0 0 0.45rem 0.45rem; background: #f2d98a; box-shadow: 0 0 10px rgba(242, 217, 138, 0.9); animation: twinkle 1.8s ease-in-out infinite; }
+.string-lights span:nth-child(odd) { animation-delay: -0.6s; background: #f7e7b0; }
+.string-lights span:nth-child(3n) { animation-delay: -1.1s; }
+@keyframes twinkle { 50% { opacity: 0.35; box-shadow: none; } }
+
+/* Small motions on the home cards */
+.card { position: relative; }
+.card-motion { position: absolute; z-index: 1; overflow: hidden; }
+.card-motion.hunt { left: 0; right: 0; top: 34%; height: 3rem; color: #f3f6f0; }
+.card-motion.hunt .buck { width: 4rem; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); animation-duration: 11s; }
+.card-motion.lodge { top: 0.7rem; right: 0.7rem; }
+.card-motion.lodge .lantern { transform: scale(0.8); transform-origin: top right; }
+.card-motion.venue { left: 0.6rem; right: 0.6rem; top: 0.55rem; }
+.card-motion.venue .string-lights { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flock, .deer-track, .lodge-scene, .string-lights, .card-motion { display: none; }
+}

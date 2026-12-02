@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hunt | 5K Ranch, Brookesmith, Texas</title>
 <meta name="description" content="Whitetail deer, common exotics and super exotics at 5K Ranch in Brookesmith, Texas. Build a hunt wish list and start a hunting inquiry.">
-<meta name="theme-color" content="#c47951">
+<meta name="theme-color" content="#1f4a32">
 <meta property="og:site_name" content="5K Ranch">
 <meta property="og:title" content="Hunt | 5K Ranch, Brookesmith, Texas">
 <meta property="og:description" content="Whitetail deer, common exotics and super exotics at 5K Ranch in Brookesmith, Texas. Build a hunt wish list and start a hunting inquiry.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="images/whitetail-buck.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/logo.png" type="image/png">
 <link rel="preload" href="fonts/righteous-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
 <script src="js/site.js" defer></script>
 </head>
 <body data-page="hunt">
@@ -23,8 +24,7 @@
 <header class="site-header" id="top">
   <div class="header-bar wrap-wide">
     <a class="brand" href="index.html" aria-label="5K Ranch home">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#c47951"/><path d="M24 7l3.1 9.5h10l-8.1 5.9 3.1 9.5-8.1-5.9-8.1 5.9 3.1-9.5-8.1-5.9h10z" fill="#fbf7f1" opacity=".95"/><text x="24" y="44" text-anchor="middle" font-family="Righteous, Arial Black, sans-serif" font-size="11" fill="#fbf7f1">5K</text></svg>
-      <span class="brand-text"><strong>5K Ranch</strong><small>Brookesmith, Texas</small></span>
+      <img class="brand-logo" src="images/logo.png" width="116" height="131" alt="">
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <ul class="nav-links">
@@ -45,7 +45,8 @@
   </div>
 </header>
 <section class="page-hero">
-  <div class="page-hero-bg" style="background-image:url('images/whitetail-buck.jpg')" role="img" aria-label="A whitetail buck in a dewy oak meadow at dawn (illustration)"></div>
+  <div class="page-hero-bg" style="background-image:url('images/whitetail-buck.jpg')" role="img" aria-label="A whitetail buck in a dewy oak meadow at dawn (illustration)">
+  <div class="flock" aria-hidden="true"><svg class="bird b1" viewBox="0 0 80 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="wing l" d="M4 18 Q20 2 38 15"/><path class="wing r" d="M38 15 Q56 2 76 18"/></g></svg><svg class="bird b2" viewBox="0 0 80 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="wing l" d="M4 18 Q20 2 38 15"/><path class="wing r" d="M38 15 Q56 2 76 18"/></g></svg><svg class="bird b3" viewBox="0 0 80 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="wing l" d="M4 18 Q20 2 38 15"/><path class="wing r" d="M38 15 Q56 2 76 18"/></g></svg></div></div>
   <div class="wrap page-hero-copy">
     <p class="kicker">#HUNT</p>
     <h1>Hunt 5K Ranch</h1>
@@ -60,6 +61,27 @@
       <h2>Three ways to check off your wish list</h2>
       <p>5K Ranch is gearing up to be the prime hunting destination in the heart of Texas. Pick a category to see how it fits your hunt.</p>
     </div>
+    <div class="deer-track" aria-hidden="true"><svg class="buck" viewBox="0 0 200 120" aria-hidden="true">
+      <g fill="currentColor">
+        <ellipse cx="34" cy="62" rx="7" ry="4"/>
+        <ellipse cx="78" cy="64" rx="40" ry="16"/>
+        <path d="M108 54c12-18 26-30 40-34-4 14-14 24-26 32-8 5-14 6-14 6z"/>
+        <ellipse cx="152" cy="34" rx="16" ry="9"/>
+        <ellipse cx="166" cy="38" rx="8" ry="4.5"/>
+        <polygon points="140,28 130,12 146,24"/>
+        <circle cx="156" cy="32" r="1.5" fill="#f3f6f0"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M144 24l-8-16m6 12l-10-4m8-2 2-12"/>
+          <path d="M150 22l8-14m-4 10 8-2m-6 0 2-10"/>
+        </g>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+        <line class="leg a" x1="56" y1="76" x2="50" y2="108"/>
+        <line class="leg b" x1="70" y1="78" x2="76" y2="110"/>
+        <line class="leg c" x1="96" y1="76" x2="90" y2="108"/>
+        <line class="leg d" x1="110" y1="76" x2="118" y2="110"/>
+      </g>
+    </svg></div>
     <div class="tabs" data-tabs>
       <div class="tab-list" role="tablist" aria-label="Game categories">
         <button role="tab" id="tab-wt" aria-controls="panel-wt" aria-selected="true">Whitetail deer</button>
