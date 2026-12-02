@@ -166,49 +166,6 @@
     });
   });
 
-  /* Contact form */
-  const cf = $("#contact-form");
-  if (cf) {
-    const email = cf.elements.email;
-    const msg = cf.elements.message;
-    const emailErr = $("#email-err");
-    const msgErr = $("#msg-err");
-    const out = $("#contact-out");
-    const text = $("#contact-text");
-    const status = $("#contact-status");
-    const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    const check = () => {
-      const eOk = validEmail(email.value.trim());
-      const mOk = msg.value.trim().length > 0;
-      emailErr.hidden = eOk;
-      msgErr.hidden = mOk;
-      email.setAttribute("aria-invalid", String(!eOk));
-      msg.setAttribute("aria-invalid", String(!mOk));
-      return { eOk, mOk };
-    };
-    email.addEventListener("blur", check);
-    msg.addEventListener("blur", check);
-    cf.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const { eOk, mOk } = check();
-      if (!eOk) return email.focus();
-      if (!mOk) return msg.focus();
-      const name = cf.elements.name.value.trim();
-      text.value = ["Name: " + (name || "(not given)"), "Email: " + email.value.trim(), "", msg.value.trim()].join("\n");
-      out.hidden = false;
-      status.textContent = "";
-      text.focus();
-    });
-    cf.addEventListener("reset", () => {
-      out.hidden = true;
-      emailErr.hidden = true;
-      msgErr.hidden = true;
-      email.removeAttribute("aria-invalid");
-      msg.removeAttribute("aria-invalid");
-    });
-    $("#contact-copy").addEventListener("click", () => copyText(text.value, status, "Copied. Paste it into the inquiry form."));
-  }
-
   const copyAddr = $("#copy-addr");
   if (copyAddr) copyAddr.addEventListener("click", () => copyText(copyAddr.dataset.addr, $("#copy-status"), "Address copied."));
 

@@ -297,6 +297,8 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #a02e1
 .link-list { display: grid; gap: 0.6rem; }
 .link-list a { font-weight: 700; }
 .contact-form h2 { font-size: 2rem; margin-bottom: 0; }
+.inquiry-card { align-content: start; }
+.btn-block { width: 100%; min-height: 3.75rem; font-size: 0.95rem; }
 .check-card textarea { min-height: 7rem; }
 
 /* Accordion */
