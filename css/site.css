@@ -28,7 +28,7 @@ img { max-width: 100%; }
 
 .progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; z-index: 120; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--gold2), var(--gold-hi)); pointer-events: none; }
 
-.site { max-width: 1500px; margin: 0 auto; background: var(--bg); min-height: 100vh; position: relative; }
+.site { width: 100%; margin: 0; background: var(--bg); min-height: 100vh; position: relative; }
 .sans { font-family: var(--sans); }
 .eyebrow { font: 11px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
 .muted { color: var(--muted); }
