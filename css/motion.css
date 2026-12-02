@@ -73,8 +73,6 @@ input, textarea, select { cursor: text; }
 .rabbit { width: 4.4rem; height: auto; display: block; animation: hop 0.46s ease-in-out infinite; }
 .turkey { width: 5.6rem; height: auto; display: block; animation: waddle 0.5s ease-in-out infinite; }
 .quail { width: 3.2rem; height: auto; display: block; animation: hop 0.32s ease-in-out infinite; }
-.quail-track .runner { animation-duration: 9s; }
-.turkey-track .runner { animation-duration: 18s; }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-12px); } }
 @keyframes waddle { 50% { transform: rotate(-4deg); } }
 
@@ -89,18 +87,7 @@ input, textarea, select { cursor: text; }
 /* Hunter silhouette and crosshair lock-on */
 .hunter { position: absolute; right: 5%; bottom: 0.3rem; width: 4.4rem; height: auto; overflow: visible; color: var(--ink); opacity: 0.9; z-index: 0; }
 .deer-track .hunter { width: 5rem; }
-.runner, .buck, .reticle-run { z-index: 1; }
-.runner .reticle, .reticle-run .reticle { position: absolute; left: 50%; top: 50%; width: 2.6rem; height: 2.6rem; margin: 0; transform: translate(-50%, -50%); opacity: 0; animation: lock 5.5s ease-in-out infinite; }
-.reticle-run { position: absolute; left: -10rem; bottom: 0.2rem; width: 8.2rem; height: 5rem; animation: trek 16s linear infinite; pointer-events: none; }
-.reticle-run .reticle { top: 44%; left: 52%; width: 3rem; height: 3rem; }
-.reticle * { vector-effect: non-scaling-stroke; }
-@keyframes lock {
-  0%, 30% { opacity: 0; transform: translate(-50%, -50%) scale(2.4) rotate(0deg); }
-  42% { opacity: 1; }
-  58% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(90deg); }
-  74% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(90deg); }
-  86%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.75) rotate(90deg); }
-}
+.runner, .buck, .reticle * { vector-effect: non-scaling-stroke; }
 
 /* Hunt page: a deer is shot. Stylized silhouettes, no blood. */
 .shot-scene { position: relative; height: 7.2rem; overflow: hidden; color: var(--ink); margin: 0 0 0.5rem; pointer-events: none; }
@@ -115,12 +102,33 @@ input, textarea, select { cursor: text; }
   0% { left: -10rem; transform: translateY(0) rotate(0deg); opacity: 1; }
   52% { left: 52%; transform: translateY(0) rotate(0deg); opacity: 1; }
   53% { left: 52.4%; transform: translateY(0) rotate(-4deg); }
-  60% { left: 52.8%; transform: translateY(0.55rem) rotate(8deg); }
-  68% { left: 53%; transform: translateY(1.1rem) rotate(13deg); opacity: 1; }
-  86% { left: 53%; transform: translateY(1.1rem) rotate(13deg); opacity: 1; }
-  94% { left: 53%; transform: translateY(1.1rem) rotate(13deg); opacity: 0; }
+  58% { left: 52.8%; transform: translateY(0.55rem) rotate(8deg); opacity: 1; }
+  62% { left: 53%; transform: translateY(1.1rem) rotate(13deg); opacity: 1; }
+  64% { left: 53%; transform: translateY(1.1rem) rotate(13deg) scale(0.7); opacity: 0; }
+  94% { left: 53%; opacity: 0; }
   94.01%, 100% { left: -10rem; transform: translateY(0) rotate(0deg); opacity: 0; }
 }
+@keyframes shot-lite {
+  0% { left: -10rem; transform: none; opacity: 1; }
+  52% { left: 52%; transform: none; opacity: 1; }
+  53% { left: 52.3%; transform: translateY(-0.5rem) scale(1.08); opacity: 1; }
+  54.5% { left: 52.3%; transform: translateY(0) scale(0.6); opacity: 0; }
+  94% { left: 52.3%; opacity: 0; }
+  94.01%, 100% { left: -10rem; transform: none; opacity: 0; }
+}
+@keyframes meat {
+  0%, 54.5% { opacity: 0; transform: translateY(0.6rem) scale(0.5); }
+  58% { opacity: 1; transform: translateY(0) scale(1.1); }
+  60%, 90% { opacity: 1; transform: translateY(0) scale(1); }
+  96%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+@keyframes meat-late {
+  0%, 62.5% { opacity: 0; transform: translateY(0.6rem) scale(0.5); }
+  66% { opacity: 1; transform: translateY(0) scale(1.1); }
+  68%, 90% { opacity: 1; transform: translateY(0) scale(1); }
+  96%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-10px); } }
 @keyframes aim {
   0%, 34% { opacity: 0; transform: translate(-50%, -50%) scale(2.4) rotate(0deg); }
   40% { opacity: 1; }
@@ -140,4 +148,27 @@ input, textarea, select { cursor: text; }
 
 @media (prefers-reduced-motion: reduce) {
   .flock, .deer-track, .lodge-scene, .string-lights, .card-motion, .critter-track, .trail-sky, .owl-perch, .shot-scene { display: none; }
+}
+
+/* Every hunter scene: lock on, gunshot, the animal becomes hot meat */
+.deer-track, .shot-scene { --cx: 4.1rem; }
+.critter-track { --cx: 2.2rem; }
+.turkey-track { --cx: 2.8rem; }
+.quail-track { --cx: 1.6rem; }
+.deer-track { position: relative; }
+.deer-track .buck, .deer-track .reticle-run, .critter-track .runner { animation: shot-lite 18s linear infinite; z-index: 1; }
+.reticle-run { position: absolute; left: -10rem; bottom: 0.2rem; width: 8.2rem; height: 5rem; pointer-events: none; }
+.runner .reticle, .reticle-run .reticle { position: absolute; left: 50%; top: 50%; width: 2.6rem; height: 2.6rem; margin: 0; opacity: 0; transform: translate(-50%, -50%); animation: aim 18s linear infinite; }
+.reticle-run .reticle { top: 44%; left: 52%; width: 3rem; height: 3rem; }
+.bang { position: absolute; right: calc(5% + 4.4rem); top: 0.2rem; font-family: var(--label); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.12em; color: #d4421f; opacity: 0; animation: bang 18s linear infinite; z-index: 2; pointer-events: none; }
+.shot-scene .bang { right: calc(7% + 5.6rem); top: 0.7rem; font-size: 1rem; }
+.meat { position: absolute; left: calc(52.3% + var(--cx) - 2.2rem); bottom: 0.1rem; width: 4.4rem; height: auto; opacity: 0; transform-origin: 50% 100%; animation: meat 18s linear infinite; z-index: 1; pointer-events: none; overflow: visible; }
+.shot-scene .meat { left: calc(53% + var(--cx) - 2.2rem); animation-name: meat-late; }
+.meat .steam { fill: none; stroke: #7f8f84; stroke-width: 2.6; stroke-linecap: round; animation: steam 2.2s ease-in-out infinite; }
+.meat .s2 { animation-delay: -0.7s; }
+.meat .s3 { animation-delay: -1.4s; }
+.critter-track .hunter, .deer-track .hunter { z-index: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .meat, .bang { display: none; }
 }
