@@ -62,6 +62,7 @@
     dots.forEach((d, i) => d.addEventListener("click", () => { show(i); start(); }));
     pauseBtn && pauseBtn.addEventListener("click", () => {
       paused = !paused;
+      document.querySelector(".hero")?.classList.toggle("is-paused", paused);
       pauseBtn.textContent = paused ? "Play" : "Pause";
       pauseBtn.setAttribute("aria-pressed", String(paused));
       pauseBtn.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
