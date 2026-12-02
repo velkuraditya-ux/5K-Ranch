@@ -1,13 +1,13 @@
 # 5K-Ranch
 
-Static website for 5K Ranch, 12601 Farm-to-Market Road 586, Brookesmith, Texas 76827. Rebuilt from https://5k-ranch.com/ with original imagery.
+Multi-page static website for 5K Ranch (Brookesmith, Texas), built from the approved interactive prototype (`5K_Ranch_Interactive_Prototype_v2`). All copy comes from that prototype.
 
-Pages: `index.html`, `hunt.html`, `lodging.html`, `venue.html`, `gallery.html`, `visit.html`, `404.html`.
+Pages: `index.html` (hero, mission, Hartebeest return, 5K Engine), `species.html`, `genetics.html`, `management.html`, `stories.html`, `partners.html`, `sister.html`, `404.html`.
 
-Hunting actions (nav, footer, mobile menu, mobile dock, page CTAs):
+- No framework and no build step: plain HTML, one stylesheet (`css/site.css`) and one script (`js/site.js`).
+- Prototype modals and forms (species, creator, partnership, genetics) are built by `js/site.js`. Submitting a form only shows the prototype message; nothing is sent anywhere until a real destination is connected.
+- Animations: staggered hero reveal, drawn horn line art, drifting gold dust, scroll reveals, spotlight hover on cards, animated tabs/filters/timeline, animated modals, and cross-page fade transitions where the browser supports them. Everything is switched off for visitors who prefer reduced motion.
+- Species art is original line-art, not photography. Real ranch photos should replace it later (the prototype itself has no species photos).
+- `images/logo-5k.jpg` and `images/logo-ak.jpg` are the logos supplied in the prototype.
 
-- Hunting inquiries: https://5k-ranch.huntoutfitter.app
-- Client login: https://5k-ranch.huntoutfitter.app/login
-- Hunting bookings: https://5k-ranch.huntoutfitter.app/book
-
-No build step. Serve the folder with any static server, for example `python3 -m http.server 4173 --bind 127.0.0.1`.
+Serve locally with any static server, for example `python3 -m http.server 4173 --bind 127.0.0.1`.
