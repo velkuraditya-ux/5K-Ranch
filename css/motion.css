@@ -55,8 +55,6 @@ input, textarea, select { cursor: text; }
 /* Small motions on the home cards */
 .card { position: relative; }
 .card-motion { position: absolute; z-index: 1; overflow: hidden; }
-.card-motion.hunt { left: 0; right: 0; top: 34%; height: 3rem; color: #f3f6f0; }
-.card-motion.hunt .buck { width: 4rem; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); animation-duration: 11s; }
 .card-motion.lodge { top: 0.7rem; right: 0.7rem; }
 .card-motion.lodge .lantern { transform: scale(0.8); transform-origin: top right; }
 .card-motion.venue { left: 0.6rem; right: 0.6rem; top: 0.55rem; }
