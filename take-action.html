@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take action — 5K Ranch</title>
+  <meta name="description" content="Volunteer with 5K Ranch or send a note about supporting the ranch. The live donate page is not available, so this preview does not take payment.">
+  <meta name="theme-color" content="#1b3228">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@360;480;580&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="utility">
+    <div class="wrap utility-inner">
+      <p>5K Ranch Cattle Co LLC · Steamboat Springs, Colorado</p>
+      <nav aria-label="Hunting">
+        <a href="https://5k-ranch.huntoutfitter.app" target="_blank" rel="noopener noreferrer">Hunting inquiries</a>
+        <a href="https://5k-ranch.huntoutfitter.app/login" target="_blank" rel="noopener noreferrer">Client login</a>
+        <a href="https://5k-ranch.huntoutfitter.app/book" target="_blank" rel="noopener noreferrer">Hunting bookings</a>
+      </nav>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">5K RANCH</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="buy-our-beef.html">Quarter and half shares</a>
+        <a href="a-la-carte-pricing.html">A la carte pricing</a>
+        <a href="hunting.html">Hunting</a>
+        <a href="contact-us.html">Contact us</a>
+        <a href="take-action.html">Take action</a>
+        <a class="nav-external" href="https://5k-ranch.huntoutfitter.app" target="_blank" rel="noopener noreferrer">Hunting inquiries</a>
+        <a class="nav-external" href="https://5k-ranch.huntoutfitter.app/login" target="_blank" rel="noopener noreferrer">Client login</a>
+        <a class="nav-external" href="https://5k-ranch.huntoutfitter.app/book" target="_blank" rel="noopener noreferrer">Hunting bookings</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section">
+      <div class="wrap stack" style="margin-bottom: 2rem">
+        <p class="kicker dark">Take action</p>
+        <h1>Volunteer, or write about supporting the ranch.</h1>
+      </div>
+      <div class="wrap layout-2">
+        <div>
+          <div class="form-success" id="volunteer-success" hidden tabindex="-1">
+            <h2>Thank you!</h2>
+            <p>Open your email app to send this volunteer note to the ranch.</p>
+            <p><a href="mailto:monagibson5@gmail.com">Email monagibson5@gmail.com</a></p>
+          </div>
+          <form novalidate data-mail data-subject="Volunteer interest at 5K Ranch" action="mailto:monagibson5@gmail.com" method="post" enctype="text/plain">
+            <h2>Volunteer</h2>
+            <p class="muted">Thank you for your interest in volunteer opportunities!</p>
+            <label>
+              Name
+              <input id="volunteer-name" name="Name" type="text" autocomplete="name" required>
+              <span class="field-error" data-error-for="volunteer-name"></span>
+            </label>
+            <label>
+              Email
+              <input id="volunteer-email" name="Email" type="email" autocomplete="email" required>
+              <span class="field-error" data-error-for="volunteer-email"></span>
+            </label>
+            <label>
+              Phone
+              <input id="volunteer-phone" name="Phone" type="tel" autocomplete="tel" required>
+              <span class="field-error" data-error-for="volunteer-phone"></span>
+            </label>
+            <label>
+              What makes you interested in being a volunteer?
+              <textarea id="volunteer-why" name="What makes you interested in being a volunteer?" required></textarea>
+              <span class="field-error" data-error-for="volunteer-why"></span>
+            </label>
+            <button class="btn dark" type="submit">Submit</button>
+          </form>
+        </div>
+        <div>
+          <div class="form-success" id="donate-success" hidden tabindex="-1">
+            <h2>Thank you!</h2>
+            <p>Open your email app to send this note to the ranch. This preview does not take payment.</p>
+            <p><a href="mailto:monagibson5@gmail.com">Email monagibson5@gmail.com</a></p>
+          </div>
+          <form novalidate data-mail data-subject="Note about supporting 5K Ranch" action="mailto:monagibson5@gmail.com" method="post" enctype="text/plain">
+            <h2>Donate</h2>
+            <p class="muted">The live site has a Donate button. That page is not available, and this preview does not collect money. Send a note if you want to talk with the ranch about support.</p>
+            <label>
+              Name
+              <input id="donate-name" name="Name" type="text" autocomplete="name" required>
+              <span class="field-error" data-error-for="donate-name"></span>
+            </label>
+            <label>
+              Email
+              <input id="donate-email" name="Email" type="email" autocomplete="email" required>
+              <span class="field-error" data-error-for="donate-email"></span>
+            </label>
+            <label>
+              Message
+              <textarea id="donate-message" name="Message" required></textarea>
+              <span class="field-error" data-error-for="donate-message"></span>
+            </label>
+            <button class="btn dark" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>5K Ranch</h2>
+        <p>5K Ranch Cattle Co LLC<br>Steamboat Springs, Colorado</p>
+        <p><a href="tel:+19087596163">(908) 759-6163</a></p>
+      </div>
+      <div>
+        <h2>Beef</h2>
+        <ul class="footer-nav">
+          <li><a href="buy-our-beef.html">Quarter and half shares</a></li>
+          <li><a href="a-la-carte-pricing.html">A la carte pricing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact-us.html">Contact us</a></li>
+          <li><a href="take-action.html">Take action</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hunting</h2>
+        <ul>
+          <li><a href="https://5k-ranch.huntoutfitter.app" target="_blank" rel="noopener noreferrer">Hunting inquiries</a></li>
+          <li><a href="https://5k-ranch.huntoutfitter.app/login" target="_blank" rel="noopener noreferrer">Client login</a></li>
+          <li><a href="https://5k-ranch.huntoutfitter.app/book" target="_blank" rel="noopener noreferrer">Hunting bookings</a></li>
+          <li><a href="hunting.html">Hunting on this site</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/5Kranchakaushiwagyu" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="mailto:monagibson5@gmail.com">monagibson5@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <p>Preview rebuild. The live site remains at <a href="https://www.5kranch.com">www.5kranch.com</a>. Photographs here are original images made for this preview, not the ranch’s Squarespace photos. The live Donate link points at a page that is not available.</p>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
