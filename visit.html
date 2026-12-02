@@ -76,22 +76,12 @@
       </ul>
     </div>
     <div class="reveal">
-      <form class="contact-form" id="contact-form" novalidate>
+      <div class="contact-form inquiry-card">
         <h2>Drop us a line!</h2>
-        <p class="muted">Write your message here, then continue to Hunting inquiries to send it. This page has no mail server, so nothing is sent until you submit on Hunt Outfitter.</p>
-        <label>Name<input type="text" name="name" autocomplete="name" maxlength="80"></label>
-        <label><span>Email <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required maxlength="120" aria-describedby="email-err"></label>
-        <p class="err" id="email-err" hidden>Please enter a valid email address.</p>
-        <label>Message<textarea name="message" rows="6" required maxlength="1500" aria-describedby="msg-err"></textarea></label>
-        <p class="err" id="msg-err" hidden>Please write a short message.</p>
-        <div class="btn-row"><button class="btn btn-solid" type="submit">Prepare message</button><button class="btn btn-outline" type="reset" id="contact-reset">Cancel</button></div>
-        <div class="contact-out" id="contact-out" hidden aria-live="polite">
-          <label for="contact-text">Your message is ready</label>
-          <textarea id="contact-text" rows="8" readonly></textarea>
-          <div class="btn-row"><button class="btn btn-outline" type="button" id="contact-copy">Copy message</button><a class="btn btn-solid" href="https://5k-ranch.huntoutfitter.app" target="_blank" rel="noopener">Continue to Hunting inquiries</a></div>
-          <p class="muted small" id="contact-status" role="status"></p>
-        </div>
-      </form>
+        <p>Questions and hunt requests go straight to the ranch&rsquo;s Hunt Outfitter inquiry form.</p>
+        <a class="btn btn-solid btn-block" href="https://5k-ranch.huntoutfitter.app" target="_blank" rel="noopener">Hunting inquiries</a>
+        <p class="muted small">Opens the inquiry form: name, email, phone and preferred dates.</p>
+      </div>
     </div>
   </div>
 </section>
