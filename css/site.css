@@ -693,31 +693,11 @@ html.intro .hero h1 .ln > span, html.intro .hero .rule, html.intro .phead .rule,
 @keyframes introReveal { 0% { --rv: 0deg; opacity: 1; } 100% { --rv: 360deg; opacity: 1; } }
 @keyframes introScale { 0% { transform: scale(.82); } 100% { transform: scale(1); } }
 
-/* 2. watermarks */
-.wm { position: absolute; z-index: 1; width: min(88vh, 60rem); aspect-ratio: 1; left: 50%; top: 50%; opacity: .06; mix-blend-mode: screen; pointer-events: none; transform: translate3d(-50%, calc(-50% + var(--py, 0) * 1px), 0) rotate(var(--rot, 0deg)); will-change: transform; }
-.heroBg .wm, .artBg .wm { opacity: .06; }
-.wmWrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-.section.hasWm { isolation: isolate; }
-.wmWrap .wm { width: min(30rem, 70vw); left: auto; right: var(--gut); top: 0; opacity: .045; transform: translate3d(0, calc(var(--py, 0) * 1px), 0) rotate(var(--rot, 0deg)); }
+/* 2. one watermark, tied to scroll */
+.pageWm { position: fixed; left: 50%; top: 0; z-index: 60; width: min(86vh, 56rem); aspect-ratio: 1; height: auto; opacity: .06; mix-blend-mode: screen; pointer-events: none; transform: translate3d(-50%, 50vh, 0) translateY(-50%); will-change: transform; }
 
-/* 3. section seal + divider */
-.stampRow { position: absolute; left: 0; right: 0; bottom: 0; height: 0; z-index: 3; pointer-events: none; }
-.stampRow::before { content: ""; position: absolute; left: var(--gut); right: var(--gut); top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(182, 154, 100, .45) 20%, rgba(182, 154, 100, .45) 80%, transparent); transform: scaleX(0); transition: transform 1.4s var(--ease) .15s; }
-.stamp { position: absolute; left: 50%; top: 0; width: 5.6rem; height: 5.6rem; margin: -2.8rem 0 0 -2.8rem; border-radius: 50%; background: var(--bg); opacity: 0; transform: scale(2.1) rotate(-16deg); box-shadow: 0 0 0 .5rem var(--bg), 0 0 26px rgba(182, 154, 100, .3); }
-.stamp .emb { width: 100%; height: 100%; }
 .cardEmb { height: 2.6rem; }
 .btnEmb { height: 1.3em; }
-.stamp::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--gold-hi); opacity: 0; }
-.stampRow.in::before { transform: scaleX(1); }
-.stampRow.in .stamp { animation: stampIn .85s cubic-bezier(.2, 1.4, .35, 1) forwards; }
-.stampRow.in .stamp::after { animation: stampRing 1.3s ease-out .45s forwards; }
-@keyframes stampIn { 0% { opacity: 0; transform: scale(2.1) rotate(-16deg); } 55% { opacity: 1; transform: scale(.93) rotate(-5deg); } 100% { opacity: 1; transform: scale(1) rotate(-6deg); } }
-@keyframes stampRing { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
-.stamped + .marquee { margin-top: 3.4rem; }
-.section.cta .stampRow { bottom: 3.4rem; }
-.section.cta, .section.cta.stamped { padding-bottom: 8.4rem; }
-.section.cta .stampRow::before { display: none; }
-
 
 /* hover accents: logo, cards, buttons */
 .logoBtn img, .footerLogo { transition: transform .8s var(--ease), box-shadow .5s, filter .5s; }
@@ -731,28 +711,31 @@ html.intro .hero h1 .ln > span, html.intro .hero .rule, html.intro .phead .rule,
 .btn.primary:hover .btnEmb, .btn.primary:focus-visible .btnEmb { width: 1.3em; margin-right: .6em; opacity: 1; transform: rotate(360deg); }
 
 @media (max-width: 760px) {
-  .stamp { width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; }
-  .stamped + .marquee { margin-top: 2.8rem; }
-  .wm { width: 96vw; }
-  .wmWrap .wm { width: 62vw; right: -8vw; }
+  .pageWm { width: 104vw; }
 }
 @media (hover: none) { .btnEmb { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .introOv { display: none; }
-  .wm { transform: translate3d(-50%, -50%, 0); }
-  .wmWrap .wm { transform: none; }
-  .stampRow .stamp { opacity: 1; transform: rotate(-6deg); animation: none; }
-  .stampRow::before { transform: none; transition: none; }
-  .stampRow.in .stamp::after { animation: none; }
   .logoBtn:hover img, .footerLogo:hover { transform: none; }
 }
-.section.stamped { padding-bottom: 4.6rem; }
-.heroBg .wm, .artBg .wm { opacity: .05; }
 
 @media (max-width: 760px) {
   .species .cardEmb { display: none; }
-  .section.stamped { padding-bottom: 3.8rem; }
   .species { aspect-ratio: 1 / 1; }
   .species .speciesCap { padding: 1rem .9rem .9rem; }
   .species h3 { font-size: 1.2rem; }
 }
+
+/* 4. page transitions */
+.header { view-transition-name: sitehdr; }
+.pageWm { view-transition-name: pagewm; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vtOut .34s cubic-bezier(.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: vtIn .6s cubic-bezier(.16, 1, .3, 1) .08s both; }
+  ::view-transition-group(pagewm), ::view-transition-group(sitehdr) { animation-duration: .6s; }
+  html.fbvt main, html.fbvt footer { animation: vtIn .55s cubic-bezier(.16, 1, .3, 1) both; }
+  html.fbvt.leaving main, html.fbvt.leaving footer { animation: none; opacity: 0; transform: translateY(-14px); transition: opacity .26s ease, transform .26s ease; }
+}
+@keyframes vtOut { to { opacity: 0; transform: translateY(-16px); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(22px); } }
