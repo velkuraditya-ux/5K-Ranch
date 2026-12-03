@@ -11,8 +11,18 @@
   var MODALS = {
     speciesModal:
       '<div class="modalHead"><div><div class="eyebrow">5K Species Program</div><h2 id="speciesName">Species</h2></div><button type="button" class="btn close">Close</button></div>' +
+      '<div id="speciesBody"></div>' +
       '<p class="lead sm">Developer concept: each species gets a dedicated page with conservation status, native range, herd overview, breeding objectives, pedigrees, sire and dam lines, offspring, project updates, media and qualified live-sale inquiries.</p>' +
-      '<button type="button" class="btn primary" data-open="geneticsModal">Ask About This Program</button>',
+      '<button type="button" class="btn primary" data-open="geneticsModal">Ask About This Program</button>' +
+      '<div class="modalNav"><button type="button" class="btn" id="spPrev">\u2190 Previous species</button><button type="button" class="btn" id="spNext">Next species \u2192</button></div>',
+    detailModal:
+      '<div class="modalHead"><div><div class="eyebrow" id="detailEyebrow"></div><h2 id="detailTitle">Detail</h2></div><button type="button" class="btn close">Close</button></div>' +
+      '<div id="detailBody"></div>' +
+      '<div class="modalNav" id="detailNav"><button type="button" class="btn" id="dPrev">\u2190 Previous</button><button type="button" class="btn" id="dNext">Next \u2192</button></div>',
+    videoModal:
+      '<div class="modalHead"><div><div class="eyebrow" id="videoEyebrow"></div><h2 id="videoTitle">Feature</h2></div><button type="button" class="btn close">Close</button></div>' +
+      '<div class="videoBox" id="videoBox"></div>' +
+      '<p class="note">If the video does not load here, open it on YouTube: <a class="gold" id="videoLink" target="_blank" rel="noopener" href="#">Watch on YouTube</a></p>',
     creatorModal:
       '<div class="modalHead"><div><div class="eyebrow">Creator Collaboration</div><h2>COME DO THE WORK.</h2></div><button type="button" class="btn close">Close</button></div>' +
       '<form novalidate><div class="formGrid">' +
@@ -44,6 +54,7 @@
       '<label class="full">Breeding objectives<textarea name="goals" rows="4"></textarea></label>' +
       '</div><button type="submit" class="btn primary submit">Request Information</button><div class="status" role="status" aria-live="polite"></div></form>'
   };
+  var BOXCLS = { speciesModal: 'wide', detailModal: 'xl', videoModal: 'xl' };
   var SUBMITTED = 'Prototype captured. In the live build this will route into the 5K CRM / qualification workflow.';
 
   Object.keys(MODALS).forEach(function (id) {
@@ -53,7 +64,7 @@
     m.setAttribute('role', 'dialog');
     m.setAttribute('aria-modal', 'true');
     m.setAttribute('aria-hidden', 'true');
-    m.innerHTML = '<div class="modalBox">' + MODALS[id] + '</div>';
+    m.innerHTML = '<div class="modalBox' + (BOXCLS[id] ? ' ' + BOXCLS[id] : '') + '">' + MODALS[id] + '</div>';
     var h = $('h2', m);
     if (h) { if (!h.id) h.id = id + 'Title'; m.setAttribute('aria-labelledby', h.id); }
     doc.body.appendChild(m);
@@ -79,6 +90,7 @@
     m.setAttribute('aria-hidden', 'true');
     var st = $('.status', m);
     if (st) { st.textContent = ''; st.classList.remove('show'); }
+    if (m.id === 'videoModal') { var vb = $('#videoBox'); if (vb) vb.innerHTML = ''; }
     if (!keepLock) {
       root.classList.remove('lock');
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -240,6 +252,26 @@
   /* ---------- species filter + modal ---------- */
   var species = $$('.species');
   var filters = $$('[data-filter]');
+  var spIndex = 0;
+  function visibleSpecies() { return species.filter(function (c) { return !c.hidden; }); }
+  function showSpecies(c) {
+    var key = c.dataset.key;
+    var tpl = doc.getElementById('sp-' + key);
+    $('#speciesName').textContent = c.dataset.name;
+    var body = $('#speciesBody');
+    body.innerHTML = '';
+    if (tpl) body.appendChild(tpl.content.cloneNode(true));
+    spIndex = species.indexOf(c);
+  }
+  function stepSpecies(dir) {
+    var v = visibleSpecies();
+    if (!v.length) return;
+    var i = v.indexOf(species[spIndex]);
+    var n = v[(i + dir + v.length) % v.length];
+    var box = $('#speciesModal .modalBox');
+    box.classList.add('swap');
+    window.setTimeout(function () { showSpecies(n); box.classList.remove('swap'); }, reduce ? 0 : 200);
+  }
   if (species.length) {
     species.forEach(function (c, i) { c.style.viewTransitionName = 'sp' + i; });
     var apply = function (f) {
@@ -256,52 +288,163 @@
         var f = b.dataset.filter;
         if (doc.startViewTransition && !reduce) doc.startViewTransition(function () { apply(f); });
         else apply(f);
+        placeIndicators();
       });
     });
-    species.forEach(function (c) {
+    $$('[data-filter-go]').forEach(function (g) {
       var go = function () {
-        var n = $('#speciesName');
-        if (n) n.textContent = c.dataset.name;
-        openModal('speciesModal');
+        var b = $('[data-filter="' + g.dataset.filterGo + '"]');
+        if (b) b.click();
+        var grid = $('#speciesGrid');
+        if (grid) grid.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       };
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    species.forEach(function (c) {
+      var go = function () { showSpecies(c); openModal('speciesModal'); };
       c.addEventListener('click', go);
       c.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
       });
     });
+    doc.addEventListener('click', function (e) {
+      if (e.target.closest('#spPrev')) stepSpecies(-1);
+      if (e.target.closest('#spNext')) stepSpecies(1);
+    });
   }
 
-  /* ---------- management tabs ---------- */
-  var MGMT = {
-    breeding: 'Deliberate breeding decisions prioritize genetic diversity, long-term health, and preservation of valuable bloodlines.',
-    harvest: 'Selective harvest is a management tool used when an animal should not remain in the breeding population because of age, herd balance, excessive relatedness, undesirable heritable traits or another management consideration. Hunting is not the objective.',
-    welfare: 'Professional care, nutrition, habitat, veterinary oversight and low-stress handling form the foundation of the conservation program.',
-    records: 'Pedigrees, parentage, identification, breeding history, health records and population trends allow decisions to be based on data rather than guesswork.'
-  };
+  /* ---------- generic detail modal (clickable cards) ---------- */
+  var detailEl = null;
+  function groupOf(el) { return $$('[data-detail][data-group="' + el.dataset.group + '"]'); }
+  function showDetail(el) {
+    var tpl = doc.getElementById('detail-' + el.dataset.detail);
+    if (!tpl) return;
+    detailEl = el;
+    $('#detailEyebrow').textContent = tpl.dataset.eyebrow || '';
+    $('#detailTitle').textContent = tpl.dataset.title || '';
+    var body = $('#detailBody');
+    body.innerHTML = '';
+    body.appendChild(tpl.content.cloneNode(true));
+    $$('.dlist li', body).forEach(function (li, i) { li.style.setProperty('--k', i); });
+    var g = groupOf(el);
+    $('#detailNav').style.display = g.length > 1 ? 'flex' : 'none';
+  }
+  function stepDetail(dir) {
+    var g = groupOf(detailEl);
+    var n = g[(g.indexOf(detailEl) + dir + g.length) % g.length];
+    var box = $('#detailModal .modalBox');
+    box.classList.add('swap');
+    window.setTimeout(function () { showDetail(n); box.classList.remove('swap'); }, reduce ? 0 : 200);
+  }
+  doc.addEventListener('click', function (e) {
+    var d = e.target.closest('[data-detail]');
+    if (d && !e.target.closest('a')) { showDetail(d); openModal('detailModal'); return; }
+    if (e.target.closest('#dPrev')) stepDetail(-1);
+    if (e.target.closest('#dNext')) stepDetail(1);
+    var v = e.target.closest('[data-video]');
+    if (v) {
+      e.preventDefault();
+      $('#videoEyebrow').textContent = v.dataset.eyebrow || '';
+      $('#videoTitle').textContent = v.dataset.title || '';
+      $('#videoLink').href = 'https://youtu.be/' + v.dataset.video;
+      $('#videoBox').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.dataset.video + '?autoplay=1&rel=0" title="' + (v.dataset.title || 'Video') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      openModal('videoModal');
+    }
+  });
+  doc.addEventListener('keydown', function (e) {
+    var d = e.target.closest && e.target.closest('[data-detail][role="button"]');
+    if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); d.click(); }
+  });
+
+  /* ---------- management tabs (panes keep the prototype copy) ---------- */
   var mTabs = $$('[data-management]');
-  var mCopy = $('#managementCopy');
-  if (mTabs.length && mCopy) {
-    var select = function (b) {
+  if (mTabs.length) {
+    var panes = $$('.mpane');
+    var selectTab = function (b) {
       mTabs.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); x.tabIndex = -1; });
       b.classList.add('active');
       b.setAttribute('aria-selected', 'true');
       b.tabIndex = 0;
-      mCopy.setAttribute('aria-labelledby', b.id);
-      mCopy.classList.add('swap');
-      window.setTimeout(function () {
-        mCopy.innerHTML = '<p></p>';
-        mCopy.firstChild.textContent = MGMT[b.dataset.management];
-        mCopy.classList.remove('swap');
-      }, reduce ? 0 : 220);
+      panes.forEach(function (p) { p.classList.toggle('on', p.id === 'mp-' + b.dataset.management); });
+      placeIndicators();
     };
     mTabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { select(b); });
+      b.addEventListener('click', function () { selectTab(b); });
       b.addEventListener('keydown', function (e) {
         var n = null;
         if (e.key === 'ArrowRight') n = mTabs[(i + 1) % mTabs.length];
         if (e.key === 'ArrowLeft') n = mTabs[(i - 1 + mTabs.length) % mTabs.length];
-        if (n) { e.preventDefault(); n.focus(); select(n); }
+        if (n) { e.preventDefault(); n.focus(); selectTab(n); }
       });
     });
+  }
+
+  /* ---------- sliding highlight behind active tab ---------- */
+  var indicators = [];
+  $$('.tabs').forEach(function (t) {
+    if (!$('.tab', t)) return;
+    var ind = doc.createElement('span');
+    ind.className = 'tabInd';
+    ind.setAttribute('aria-hidden', 'true');
+    t.insertBefore(ind, t.firstChild);
+    indicators.push({ t: t, ind: ind });
+  });
+  function placeIndicators() {
+    indicators.forEach(function (o) {
+      var a = $('.tab.active', o.t);
+      if (!a) return;
+      o.ind.style.left = a.offsetLeft + 'px';
+      o.ind.style.top = a.offsetTop + 'px';
+      o.ind.style.width = a.offsetWidth + 'px';
+      o.ind.style.height = a.offsetHeight + 'px';
+      o.t.classList.add('ready');
+    });
+  }
+  placeIndicators();
+  window.addEventListener('resize', placeIndicators);
+  window.addEventListener('load', placeIndicators);
+
+  /* ---------- accordion ---------- */
+  doc.addEventListener('click', function (e) {
+    var q = e.target.closest('.accQ');
+    if (!q) return;
+    var item = q.parentElement;
+    var open = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', String(open));
+  });
+
+  /* ---------- 3D tilt on feature cards ---------- */
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    $$('.tilt').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+      });
+      c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  /* ---------- scroll-linked vertical flow ---------- */
+  var vflows = $$('.vflow');
+  function updateFlows() {
+    var vh = window.innerHeight;
+    vflows.forEach(function (f) {
+      var r = f.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height));
+      f.style.setProperty('--p', p.toFixed(3));
+      $$('.vstep', f).forEach(function (s) {
+        var sr = s.getBoundingClientRect();
+        s.classList.toggle('on', sr.top < vh * 0.62);
+      });
+    });
+  }
+  if (vflows.length) {
+    window.addEventListener('scroll', function () { window.requestAnimationFrame(updateFlows); }, { passive: true });
+    window.addEventListener('resize', updateFlows);
+    updateFlows();
   }
 })();

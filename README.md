@@ -11,3 +11,7 @@ Pages: `index.html` (hero, mission, Hartebeest return, 5K Engine), `species.html
 - `images/logo-5k.jpg` and `images/logo-ak.jpg` are the logos supplied in the prototype.
 
 Serve locally with any static server, for example `python3 -m http.server 4173 --bind 127.0.0.1`.
+
+## Placeholder images
+
+`images/species-*.jpg` are AI-generated placeholder animal images (shown with a "Placeholder image" chip). Replace them with real 5K photography using the same file names.
