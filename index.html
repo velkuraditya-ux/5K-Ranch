@@ -14,12 +14,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<script>document.documentElement.classList.add('js');(function(){var d=document.documentElement;try{if(!sessionStorage.getItem('5k-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('5k-intro','1');d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},7000)}}catch(e){}})()</script>
+<script>document.documentElement.classList.add('js');if(!('CSSViewTransitionRule' in window))document.documentElement.classList.add('fbvt');(function(){var d=document.documentElement;try{if(!sessionStorage.getItem('5k-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('5k-intro','1');d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},7000)}}catch(e){}})()</script>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
+<img class="emb pageWm" src="images/logo-5k.png" alt="" width="480" height="480" decoding="async" aria-hidden="true">
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('5k-wm')||'null'),w=document.querySelector('.pageWm');if(s&&w&&isFinite(s.y)&&isFinite(s.rot)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)w.style.transform='translate3d(-50%,'+s.y.toFixed(1)+'px,0) translateY(-50%) rotate('+s.rot.toFixed(2)+'deg)'}catch(e){}})()</script>
 <div class="progress" aria-hidden="true"></div>
 <div class="site">
 <div class="top">
