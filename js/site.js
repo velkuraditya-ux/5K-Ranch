@@ -711,33 +711,25 @@
 
   /* ---------- emblem: intro, watermarks, seals, accents ---------- */
   var htmlEl = doc.documentElement;
-  var embSym = doc.getElementById('emb');
+  var LOGO = 'images/logo-5k.png';
   function emblemUse(cls) {
-    var s = svgEl('svg', { 'class': 'emb ' + (cls || ''), viewBox: '0 0 600 600', 'aria-hidden': 'true', focusable: 'false' });
-    var u = svgEl('use', { href: '#emb' });
-    s.appendChild(u);
-    return s;
+    var i = doc.createElement('img');
+    i.className = 'emb ' + (cls || '');
+    i.src = LOGO;
+    i.alt = '';
+    i.width = 480; i.height = 480;
+    i.decoding = 'async';
+    i.setAttribute('aria-hidden', 'true');
+    return i;
   }
 
-  if (embSym && htmlEl.classList.contains('intro')) {
+  if (htmlEl.classList.contains('intro')) {
     var ov = doc.createElement('div');
     ov.className = 'introOv';
     ov.setAttribute('aria-hidden', 'true');
-    var isv = svgEl('svg', { 'class': 'introEmb', viewBox: '0 0 600 600' });
-    var g = embSym.firstElementChild.cloneNode(true);
-    g.removeAttribute('fill');
-    g.setAttribute('stroke-width', '3');
-    $$('*', g).forEach(function (n, i) {
-      n.setAttribute('pathLength', '1');
-      n.setAttribute('class', 'pd');
-      n.style.setProperty('--i', i < 2 ? 0 : i - 1);
-    });
-    isv.appendChild(g);
-    ov.appendChild(isv);
-    var tag = doc.createElement('div');
-    tag.className = 'introTag';
-    tag.textContent = 'Preserve. Manage. Restore.';
-    ov.appendChild(tag);
+    var iimg = emblemUse('introEmb');
+    iimg.loading = 'eager';
+    ov.appendChild(iimg);
     doc.body.appendChild(ov);
     var finished = false;
     var finish = function () {
@@ -747,7 +739,7 @@
       htmlEl.classList.remove('intro');
       window.setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 1000);
     };
-    window.setTimeout(finish, 3300);
+    window.setTimeout(finish, 3000);
     ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { ov.addEventListener(ev, finish, { once: true }); });
     doc.addEventListener('keydown', finish, { once: true });
   }
@@ -758,7 +750,7 @@
     host.appendChild(w);
     wms.push({ el: w, host: wrap || host });
   }
-  if (embSym) {
+  if (true) {
     $$('.heroBg, .artBg').forEach(function (h) { addWm(h, h.parentNode); });
     $$('main .section').forEach(function (s) {
       if (!$('.sectionHead', s) || s.classList.contains('phead')) return;

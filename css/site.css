@@ -676,34 +676,37 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
 /* ======================================================================
    Emblem: intro reveal, watermarks, section seals, hover accents
    ====================================================================== */
-.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.emb { display: block; color: var(--gold); overflow: visible; }
+.emb { display: block; height: auto; border-radius: 50%; user-select: none; -webkit-user-drag: none; }
+
 
 /* 1. intro reveal */
 html.intro { overflow: hidden; }
 html.intro body::before { content: ""; position: fixed; inset: 0; background: var(--bg); z-index: 9990; }
 html.intro .hero h1 .ln > span, html.intro .hero .rule, html.intro .phead .rule, html.intro .in { animation-play-state: paused; }
-.introOv { position: fixed; inset: 0; z-index: 9999; background: radial-gradient(circle at 50% 45%, #14130e, var(--bg) 70%); display: grid; place-items: center; align-content: center; gap: 1.6rem; transition: opacity .9s var(--ease), visibility .9s; }
+.introOv { position: fixed; inset: 0; z-index: 9999; background: radial-gradient(circle at 50% 45%, #14130e, var(--bg) 70%); display: grid; place-items: center; transition: opacity .9s var(--ease), visibility .9s; }
 .introOv.out { opacity: 0; visibility: hidden; }
-.introEmb { width: min(62vmin, 28rem); aspect-ratio: 1; overflow: visible; color: var(--gold); filter: drop-shadow(0 0 18px rgba(182, 154, 100, .35)); }
-.introEmb g { fill: transparent; animation: introFill 1s ease-out 2.1s forwards; }
-.introEmb .pd { stroke-dasharray: 1; stroke-dashoffset: 1; animation: introDraw 1.7s var(--ease) forwards; animation-delay: calc(var(--i) * .13s); }
-.introTag { font: .75rem var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); opacity: 0; animation: rise .9s var(--ease) 2.3s forwards; text-align: center; padding: 0 1rem; }
-@keyframes introDraw { to { stroke-dashoffset: 0; } }
-@keyframes introFill { to { fill: rgba(182, 154, 100, .2); } }
+@property --rv { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+.introEmb { width: min(62vmin, 30rem, 480px); height: auto; aspect-ratio: 1; filter: drop-shadow(0 0 30px rgba(182, 154, 100, .28)); opacity: 0; transform: scale(.82); -webkit-mask-image: conic-gradient(from -90deg, #000 var(--rv), transparent calc(var(--rv) + 3deg)); mask-image: conic-gradient(from -90deg, #000 var(--rv), transparent calc(var(--rv) + 3deg)); animation: introReveal 1.9s var(--ease) .15s forwards, introScale 2.6s var(--ease) .15s forwards; }
+
+
+
+@keyframes introReveal { 0% { --rv: 0deg; opacity: 1; } 100% { --rv: 360deg; opacity: 1; } }
+@keyframes introScale { 0% { transform: scale(.82); } 100% { transform: scale(1); } }
 
 /* 2. watermarks */
-.wm { position: absolute; z-index: 1; width: min(88vh, 60rem); aspect-ratio: 1; left: 50%; top: 50%; color: var(--gold); opacity: .07; pointer-events: none; transform: translate3d(-50%, calc(-50% + var(--py, 0) * 1px), 0) rotate(var(--rot, 0deg)); --emb-sw: 1.4; will-change: transform; }
-.heroBg .wm, .artBg .wm { opacity: .075; }
+.wm { position: absolute; z-index: 1; width: min(88vh, 60rem); aspect-ratio: 1; left: 50%; top: 50%; opacity: .06; mix-blend-mode: screen; pointer-events: none; transform: translate3d(-50%, calc(-50% + var(--py, 0) * 1px), 0) rotate(var(--rot, 0deg)); will-change: transform; }
+.heroBg .wm, .artBg .wm { opacity: .06; }
 .wmWrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
 .section.hasWm { isolation: isolate; }
-.wmWrap .wm { width: min(30rem, 70vw); left: auto; right: var(--gut); top: 0; opacity: .05; transform: translate3d(0, calc(var(--py, 0) * 1px), 0) rotate(var(--rot, 0deg)); --emb-sw: 1.6; }
+.wmWrap .wm { width: min(30rem, 70vw); left: auto; right: var(--gut); top: 0; opacity: .045; transform: translate3d(0, calc(var(--py, 0) * 1px), 0) rotate(var(--rot, 0deg)); }
 
 /* 3. section seal + divider */
 .stampRow { position: absolute; left: 0; right: 0; bottom: 0; height: 0; z-index: 3; pointer-events: none; }
 .stampRow::before { content: ""; position: absolute; left: var(--gut); right: var(--gut); top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(182, 154, 100, .45) 20%, rgba(182, 154, 100, .45) 80%, transparent); transform: scaleX(0); transition: transform 1.4s var(--ease) .15s; }
-.stamp { position: absolute; left: 50%; top: 0; width: 5.6rem; height: 5.6rem; margin: -2.8rem 0 0 -2.8rem; border-radius: 50%; background: var(--bg); color: var(--gold); opacity: 0; transform: scale(2.1) rotate(-16deg); --emb-fill: rgba(182, 154, 100, .16); --emb-sw: 5; box-shadow: 0 0 0 .5rem var(--bg); }
-.stamp svg { width: 100%; height: 100%; display: block; }
+.stamp { position: absolute; left: 50%; top: 0; width: 5.6rem; height: 5.6rem; margin: -2.8rem 0 0 -2.8rem; border-radius: 50%; background: var(--bg); opacity: 0; transform: scale(2.1) rotate(-16deg); box-shadow: 0 0 0 .5rem var(--bg), 0 0 26px rgba(182, 154, 100, .3); }
+.stamp .emb { width: 100%; height: 100%; }
+.cardEmb { height: 2.6rem; }
+.btnEmb { height: 1.3em; }
 .stamp::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--gold-hi); opacity: 0; }
 .stampRow.in::before { transform: scaleX(1); }
 .stampRow.in .stamp { animation: stampIn .85s cubic-bezier(.2, 1.4, .35, 1) forwards; }
@@ -711,21 +714,21 @@ html.intro .hero h1 .ln > span, html.intro .hero .rule, html.intro .phead .rule,
 @keyframes stampIn { 0% { opacity: 0; transform: scale(2.1) rotate(-16deg); } 55% { opacity: 1; transform: scale(.93) rotate(-5deg); } 100% { opacity: 1; transform: scale(1) rotate(-6deg); } }
 @keyframes stampRing { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
 .stamped + .marquee { margin-top: 3.4rem; }
-.section.cta .stampRow { bottom: 1.6rem; }
-.section.cta { padding-bottom: 8.4rem; }
+.section.cta .stampRow { bottom: 3.4rem; }
+.section.cta, .section.cta.stamped { padding-bottom: 8.4rem; }
 .section.cta .stampRow::before { display: none; }
-.section.cta .stamp { top: 0; margin-top: -4.2rem; }
+
 
 /* hover accents: logo, cards, buttons */
 .logoBtn img, .footerLogo { transition: transform .8s var(--ease), box-shadow .5s, filter .5s; }
 .logoBtn:hover img { transform: rotate(360deg) scale(1.06); box-shadow: 0 0 0 1px var(--gold2), 0 0 26px rgba(182, 154, 100, .6); }
 .footerLogo:hover { transform: rotate(360deg); box-shadow: 0 0 22px rgba(182, 154, 100, .55); }
-.cardEmb { position: absolute; right: 1.1rem; bottom: 1.1rem; width: 2.6rem; height: 2.6rem; color: var(--gold2); opacity: .35; --emb-sw: 6; pointer-events: none; transition: transform 1s var(--ease), opacity .4s, color .4s, filter .4s; }
+.cardEmb { position: absolute; right: 1.1rem; bottom: 1.1rem; width: 2.6rem; height: 2.6rem; opacity: .5; pointer-events: none; transition: transform 1s var(--ease), opacity .4s, filter .4s; }
 .card:hover .cardEmb, .species:hover .cardEmb { transform: rotate(360deg) scale(1.12); opacity: 1; color: var(--gold-hi); filter: drop-shadow(0 0 10px rgba(217, 195, 148, .8)); }
-.species .cardEmb { right: auto; left: 1rem; top: 1rem; bottom: auto; z-index: 3; }
+.species .cardEmb { z-index: 3; }
 .btn.primary:has(.btnEmb) { display: inline-flex; align-items: center; justify-content: center; }
-.btnEmb { width: 0; height: 1.15em; margin-right: 0; opacity: 0; color: #0b0c09; --emb-sw: 12; transition: width .45s var(--ease), margin .45s var(--ease), opacity .3s, transform .9s var(--ease); flex: none; }
-.btn.primary:hover .btnEmb, .btn.primary:focus-visible .btnEmb { width: 1.15em; margin-right: .6em; opacity: 1; transform: rotate(360deg); }
+.btnEmb { width: 0; height: 1.3em; margin-right: 0; opacity: 0; transition: width .45s var(--ease), margin .45s var(--ease), opacity .3s, transform .9s var(--ease); flex: none; }
+.btn.primary:hover .btnEmb, .btn.primary:focus-visible .btnEmb { width: 1.3em; margin-right: .6em; opacity: 1; transform: rotate(360deg); }
 
 @media (max-width: 760px) {
   .stamp { width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; }
@@ -744,9 +747,10 @@ html.intro .hero h1 .ln > span, html.intro .hero .rule, html.intro .phead .rule,
   .logoBtn:hover img, .footerLogo:hover { transform: none; }
 }
 .section.stamped { padding-bottom: 4.6rem; }
-.heroBg .wm, .artBg .wm { opacity: .09; }
-.stamp { --emb-fill: rgba(182, 154, 100, .22); }
+.heroBg .wm, .artBg .wm { opacity: .05; }
+
 @media (max-width: 760px) {
+  .species .cardEmb { display: none; }
   .section.stamped { padding-bottom: 3.8rem; }
   .species { aspect-ratio: 1 / 1; }
   .species .speciesCap { padding: 1rem .9rem .9rem; }
