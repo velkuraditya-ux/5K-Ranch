@@ -8,7 +8,7 @@ Pages: `index.html` (hero, mission, Hartebeest return, 5K Engine), `species.html
 - Prototype modals and forms (species, creator, partnership, genetics) are built by `js/site.js`. Submitting a form only shows the prototype message; nothing is sent anywhere until a real destination is connected.
 - Animations: staggered hero reveal, drawn horn line art, drifting gold dust, scroll reveals, spotlight hover on cards, animated tabs/filters/timeline, animated modals, and cross-page fade transitions where the browser supports them. Everything is switched off for visitors who prefer reduced motion.
 - Species art is original line-art, not photography. Real ranch photos should replace it later (the prototype itself has no species photos).
-- `images/logo-5k.jpg` and `images/logo-ak.jpg` are the logos supplied in the prototype. `images/logo-5k.png` is the same 5K artwork with the square corners cut away to transparent (circular alpha mask only, no redrawing); it is used for the header, footer, intro, watermarks, seals and hover accents, and the favicon and touch icon are resized from it.
+- `images/logo-5k.jpg` and `images/logo-ak.jpg` are the logos supplied in the prototype. `images/logo-5k.png` is the same 5K artwork with the square corners cut away to transparent (circular alpha mask only, no redrawing); it is used for the header, footer, intro, the single scroll watermark and hover accents, and the favicon and touch icon are resized from it.
 
 Serve locally with any static server, for example `python3 -m http.server 4173 --bind 127.0.0.1`.
 
