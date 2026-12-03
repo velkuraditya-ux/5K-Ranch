@@ -708,4 +708,108 @@
     rebuilds.push(build); renders.push(render); watch(root);
     build(); render();
   });
+
+  /* ---------- emblem: intro, watermarks, seals, accents ---------- */
+  var htmlEl = doc.documentElement;
+  var embSym = doc.getElementById('emb');
+  function emblemUse(cls) {
+    var s = svgEl('svg', { 'class': 'emb ' + (cls || ''), viewBox: '0 0 600 600', 'aria-hidden': 'true', focusable: 'false' });
+    var u = svgEl('use', { href: '#emb' });
+    s.appendChild(u);
+    return s;
+  }
+
+  if (embSym && htmlEl.classList.contains('intro')) {
+    var ov = doc.createElement('div');
+    ov.className = 'introOv';
+    ov.setAttribute('aria-hidden', 'true');
+    var isv = svgEl('svg', { 'class': 'introEmb', viewBox: '0 0 600 600' });
+    var g = embSym.firstElementChild.cloneNode(true);
+    g.removeAttribute('fill');
+    g.setAttribute('stroke-width', '3');
+    $$('*', g).forEach(function (n, i) {
+      n.setAttribute('pathLength', '1');
+      n.setAttribute('class', 'pd');
+      n.style.setProperty('--i', i < 2 ? 0 : i - 1);
+    });
+    isv.appendChild(g);
+    ov.appendChild(isv);
+    var tag = doc.createElement('div');
+    tag.className = 'introTag';
+    tag.textContent = 'Preserve. Manage. Restore.';
+    ov.appendChild(tag);
+    doc.body.appendChild(ov);
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      ov.classList.add('out');
+      htmlEl.classList.remove('intro');
+      window.setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 1000);
+    };
+    window.setTimeout(finish, 3300);
+    ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { ov.addEventListener(ev, finish, { once: true }); });
+    doc.addEventListener('keydown', finish, { once: true });
+  }
+
+  var wms = [];
+  function addWm(host, wrap) {
+    var w = emblemUse('wm');
+    host.appendChild(w);
+    wms.push({ el: w, host: wrap || host });
+  }
+  if (embSym) {
+    $$('.heroBg, .artBg').forEach(function (h) { addWm(h, h.parentNode); });
+    $$('main .section').forEach(function (s) {
+      if (!$('.sectionHead', s) || s.classList.contains('phead')) return;
+      var wrap = doc.createElement('div');
+      wrap.className = 'wmWrap';
+      wrap.setAttribute('aria-hidden', 'true');
+      s.insertBefore(wrap, s.firstChild);
+      s.classList.add('hasWm');
+      addWm(wrap, s);
+    });
+
+    var secs = $$('main > section, main > .feature').filter(function (s) {
+      return s.classList.contains('section') && !s.classList.contains('phead') && !s.classList.contains('hero');
+    });
+    secs.forEach(function (s) {
+      if (!s.nextElementSibling && !$('.pager')) return;
+      var row = doc.createElement('div');
+      row.className = 'stampRow';
+      row.setAttribute('aria-hidden', 'true');
+      var st = doc.createElement('div');
+      st.className = 'stamp';
+      st.appendChild(emblemUse());
+      row.appendChild(st);
+      s.appendChild(row);
+      s.classList.add('stamped');
+    });
+    var rows = $$('.stampRow');
+    if (reduce || !('IntersectionObserver' in window)) {
+      rows.forEach(function (r) { r.classList.add('in'); });
+    } else {
+      var so = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); so.unobserve(en.target); } });
+      }, { threshold: 0, rootMargin: '0px 0px -18% 0px' });
+      rows.forEach(function (r) { so.observe(r); });
+    }
+
+    $$('.card, .species').forEach(function (c) { c.appendChild(emblemUse('cardEmb')); });
+    $$('.btn.primary').forEach(function (b) { b.insertBefore(emblemUse('btnEmb'), b.firstChild); });
+  }
+
+  function updateWm() {
+    if (reduce) return;
+    var vh = window.innerHeight;
+    wms.forEach(function (o) {
+      var r = o.host.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var py = ((r.top + r.height / 2) - vh / 2) * -0.16;
+      o.el.style.setProperty('--py', py.toFixed(1));
+      o.el.style.setProperty('--rot', (window.scrollY * 0.012).toFixed(2) + 'deg');
+    });
+  }
+  renders.push(updateWm);
+  updateWm();
 })();
