@@ -447,4 +447,265 @@
     window.addEventListener('resize', updateFlows);
     updateFlows();
   }
+
+  /* ---------- shared helpers for the step visuals ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(name, attrs) {
+    var n = doc.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  var renders = [];
+  var rebuilds = [];
+  var vizTick = false;
+  function runAll() { vizTick = false; renders.forEach(function (f) { f(); }); }
+  function schedule() { if (!vizTick) { vizTick = true; window.requestAnimationFrame(runAll); } }
+  function rebuildAll() { rebuilds.forEach(function (f) { f(); }); schedule(); }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', rebuildAll);
+  window.addEventListener('load', rebuildAll);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(rebuildAll);
+  function watch(el) { if (window.ResizeObserver) new ResizeObserver(rebuildAll).observe(el); }
+
+  doc.addEventListener('click', function (e) {
+    var it = e.target.closest('[data-pick]');
+    if (!it) return;
+    var sibs = $$('[data-pick]', it.parentElement);
+    sibs.forEach(function (s) { s.classList.toggle('sel', s === it && !it.classList.contains('sel')); });
+    schedule();
+  });
+  doc.addEventListener('keydown', function (e) {
+    var it = e.target.closest && e.target.closest('[data-pick]');
+    if (it && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); it.click(); }
+  });
+
+  /* ---------- Genetics: DNA double helix ---------- */
+  $$('.helixFlow').forEach(function (root) {
+    var holder = $('.helixSvg', root);
+    var steps = $$('.hstep', root);
+    var svg = svgEl('svg', {});
+    var sA = svgEl('path', { 'class': 'st', pathLength: 1 });
+    var sB = svgEl('path', { 'class': 'st st2', pathLength: 1 });
+    var gR = svgEl('g', {});
+    var gN = svgEl('g', {});
+    svg.appendChild(gR); svg.appendChild(sA); svg.appendChild(sB); svg.appendChild(gN);
+    holder.appendChild(svg);
+    var W = 0, H = 0, rungs = [], nodes = [], ys = [], STEP = 12;
+    function build() {
+      W = holder.clientWidth; H = holder.clientHeight;
+      if (!W || !H) return;
+      svg.setAttribute('width', W); svg.setAttribute('height', H);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      gR.innerHTML = ''; gN.innerHTML = '';
+      rungs = []; nodes = [];
+      for (var y = 6; y < H - 2; y += STEP) {
+        var l = svgEl('line', { 'class': 'rg' });
+        gR.appendChild(l);
+        rungs.push({ y: y, el: l });
+      }
+      ys = steps.map(function (li) { return li.offsetTop + li.offsetHeight / 2; });
+      steps.forEach(function (li, i) {
+        var g = svgEl('g', { 'class': 'nd' });
+        var rung = svgEl('line', { 'class': 'nrung' });
+        var b1 = svgEl('circle', { 'class': 'nbead', r: 5 });
+        var b2 = svgEl('circle', { 'class': 'nbead', r: 5 });
+        var core = svgEl('circle', { 'class': 'ncore', r: Math.max(11, W * 0.11), cx: W / 2, cy: ys[i] });
+        var t = svgEl('text', { 'class': 'ntxt', x: W / 2, y: ys[i] });
+        t.textContent = ('0' + (i + 1)).slice(-2);
+        [rung, b1, b2, core, t].forEach(function (n) { g.appendChild(n); });
+        gN.appendChild(g);
+        nodes.push({ g: g, rung: rung, b1: b1, b2: b2 });
+      });
+    }
+    function render() {
+      if (!W || !H) return;
+      var vh = window.innerHeight;
+      var r = root.getBoundingClientRect();
+      var p = reduce ? 1 : clamp01((vh * 0.7 - r.top) / r.height);
+      var cx = W / 2, amp = W * 0.36;
+      var period = Math.max(150, H / 5.2);
+      var phase = reduce ? 0.6 : (window.scrollY * 0.0042);
+      var dA = '', dB = '';
+      for (var y = 0; y <= H; y += 4) {
+        var th = 6.2832 * y / period + phase;
+        var s = Math.sin(th) * amp;
+        dA += (y ? 'L' : 'M') + (cx + s).toFixed(1) + ' ' + y;
+        dB += (y ? 'L' : 'M') + (cx - s).toFixed(1) + ' ' + y;
+      }
+      sA.setAttribute('d', dA); sB.setAttribute('d', dB);
+      sA.style.strokeDashoffset = 1 - p; sB.style.strokeDashoffset = 1 - p;
+      var reveal = p * H;
+      rungs.forEach(function (o) {
+        var sn = Math.sin(6.2832 * o.y / period + phase);
+        var x = sn * amp;
+        o.el.setAttribute('x1', cx + x); o.el.setAttribute('x2', cx - x);
+        o.el.setAttribute('y1', o.y); o.el.setAttribute('y2', o.y);
+        o.el.style.opacity = (clamp01((reveal - o.y) / 40) * (0.12 + 0.55 * Math.abs(sn))).toFixed(3);
+      });
+      nodes.forEach(function (n, i) {
+        var sn = Math.sin(6.2832 * ys[i] / period + phase);
+        var x = sn * amp;
+        n.rung.setAttribute('x1', cx + x); n.rung.setAttribute('x2', cx - x);
+        n.rung.setAttribute('y1', ys[i]); n.rung.setAttribute('y2', ys[i]);
+        n.b1.setAttribute('cx', cx + x); n.b1.setAttribute('cy', ys[i]);
+        n.b2.setAttribute('cx', cx - x); n.b2.setAttribute('cy', ys[i]);
+        var on = reveal >= ys[i] - 8;
+        n.g.classList.toggle('on', on);
+        n.g.classList.toggle('sel', steps[i].classList.contains('sel'));
+        steps[i].classList.toggle('on', on);
+      });
+    }
+    rebuilds.push(build); renders.push(render); watch(root);
+    build(); render();
+  });
+
+  /* ---------- Management: branching decision tree ---------- */
+  $$('.tree').forEach(function (root) {
+    var svg = $('.treeSvg', root);
+    var nodes = $$('.tn', root);
+    var chips = $$('.tb', root);
+    var info = $('.tinfo', root);
+    var conns = [];
+    function rel(el, bottom) {
+      var rr = root.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return { x: r.left - rr.left + r.width / 2, y: (bottom ? r.bottom : r.top) - rr.top };
+    }
+    function curve(a, b) {
+      var d = (b.y - a.y) * 0.5;
+      return 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'C' + a.x.toFixed(1) + ' ' + (a.y + d).toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + (b.y - d).toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+    }
+    function add(from, to, b) {
+      var a = rel(from, true), c = rel(to, false);
+      var d = curve(a, c);
+      var gh = svgEl('path', { 'class': 'gh', d: d });
+      var lv = svgEl('path', { 'class': 'lv', d: d, pathLength: 1 });
+      svg.appendChild(gh); svg.appendChild(lv);
+      conns.push({ gh: gh, lv: lv, y1: a.y, y2: c.y, b: b });
+    }
+    function build() {
+      svg.innerHTML = ''; conns = [];
+      if (nodes.length < 5) return;
+      add(nodes[0], nodes[1]); add(nodes[1], nodes[2]);
+      chips.forEach(function (c, i) { add(nodes[2], c, i); });
+      chips.forEach(function (c, i) { add(c, nodes[3], i); });
+      add(nodes[3], nodes[4]);
+      mark();
+    }
+    function mark() {
+      var ch = root.getAttribute('data-chosen');
+      conns.forEach(function (c) {
+        var isB = c.b !== undefined;
+        c.lv.classList.toggle('hot', isB && ch !== null && +ch === c.b);
+        c.lv.classList.toggle('dim', isB && ch !== null && +ch !== c.b);
+        c.gh.classList.toggle('dim', isB && ch !== null && +ch !== c.b);
+      });
+    }
+    function render() {
+      var vh = window.innerHeight;
+      var top = root.getBoundingClientRect().top;
+      var line = vh * 0.72;
+      conns.forEach(function (c) {
+        var p = reduce ? 1 : clamp01((line - (top + c.y1)) / Math.max(40, c.y2 - c.y1));
+        c.lv.style.strokeDashoffset = 1 - p;
+      });
+      nodes.forEach(function (n) { n.classList.toggle('on', reduce || n.getBoundingClientRect().top < line); });
+      chips.forEach(function (n) { n.classList.toggle('on', reduce || n.getBoundingClientRect().top < line); });
+    }
+    chips.forEach(function (c, i) {
+      c.addEventListener('click', function () {
+        var was = c.getAttribute('aria-pressed') === 'true';
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        if (was) { root.removeAttribute('data-chosen'); info.textContent = 'Select a path to see how it plays out.'; }
+        else { c.setAttribute('aria-pressed', 'true'); root.setAttribute('data-chosen', i); info.textContent = c.dataset.desc; }
+        mark();
+      });
+    });
+    rebuilds.push(build); renders.push(render); watch(root);
+    build(); render();
+  });
+
+  /* ---------- Stories: film strip ---------- */
+  $$('.film').forEach(function (root) {
+    var frames = $$('.frame', root);
+    var tcnow = $('.tcnow', root);
+    var wide = window.matchMedia('(min-width: 1101px)');
+    function pad(n) { return ('0' + n).slice(-2); }
+    function render() {
+      var vh = window.innerHeight;
+      var r = root.getBoundingClientRect();
+      var span = wide.matches ? Math.min(r.height, vh * 0.3) : r.height;
+      var p = reduce ? 1 : clamp01((vh * 0.82 - r.top) / span);
+      root.style.setProperty('--fp', p.toFixed(3));
+      var count = 0;
+      frames.forEach(function (f, i) {
+        var on = p >= (i + 0.35) / frames.length * 0.98;
+        f.classList.toggle('on', on);
+        if (on) count = i + 1;
+      });
+      var sel = frames.filter(function (f) { return f.classList.contains('sel'); })[0];
+      tcnow.textContent = sel ? sel.dataset.tc : '00:00:' + pad(count);
+    }
+    renders.push(render);
+    render();
+  });
+
+  /* ---------- Partners: rising mission path ---------- */
+  $$('.rise').forEach(function (root) {
+    var svg = $('.riseSvg', root);
+    var nodes = $$('.rn', root);
+    var segs = [], total = 0, trav = null, ring = null;
+    function build() {
+      svg.innerHTML = ''; segs = []; total = 0;
+      var rr = root.getBoundingClientRect();
+      var pts = nodes.map(function (n) {
+        var r = $('.rdot', n).getBoundingClientRect();
+        return { x: r.left - rr.left + r.width / 2, y: r.top - rr.top + r.height / 2 };
+      });
+      for (var i = 0; i < pts.length - 1; i++) {
+        var a = pts[i], b = pts[i + 1], d;
+        if (Math.abs(b.y - a.y) > Math.abs(b.x - a.x)) {
+          var m = (b.y - a.y) * 0.5;
+          d = 'M' + a.x + ' ' + a.y + 'C' + a.x + ' ' + (a.y + m) + ' ' + b.x + ' ' + (b.y - m) + ' ' + b.x + ' ' + b.y;
+        } else {
+          var h = (b.x - a.x) * 0.5;
+          d = 'M' + a.x + ' ' + a.y + 'C' + (a.x + h) + ' ' + a.y + ' ' + (b.x - h) + ' ' + b.y + ' ' + b.x + ' ' + b.y;
+        }
+        var gh = svgEl('path', { 'class': 'gh', d: d });
+        var lv = svgEl('path', { 'class': 'lv', d: d });
+        svg.appendChild(gh); svg.appendChild(lv);
+        var len = lv.getTotalLength();
+        lv.style.strokeDasharray = len;
+        segs.push({ lv: lv, len: len, start: total });
+        total += len;
+      }
+      ring = svgEl('circle', { 'class': 'tr', r: 12 });
+      trav = svgEl('circle', { 'class': 'tv', r: 5 });
+      svg.appendChild(ring); svg.appendChild(trav);
+    }
+    function render() {
+      if (!segs.length) return;
+      var vh = window.innerHeight;
+      var r = root.getBoundingClientRect();
+      var wide = window.matchMedia('(min-width: 1101px)').matches;
+      var span = wide ? Math.min(r.height, vh * 0.55) : r.height;
+      var p = reduce ? 1 : clamp01((vh * 0.78 - r.top) / span);
+      var D = p * total;
+      segs.forEach(function (s) {
+        var drawn = Math.max(0, Math.min(s.len, D - s.start));
+        s.lv.style.strokeDashoffset = s.len - drawn;
+      });
+      var seg = segs[0];
+      for (var i = 0; i < segs.length; i++) { if (D >= segs[i].start) seg = segs[i]; }
+      var pt = seg.lv.getPointAtLength(Math.max(0, Math.min(seg.len, D - seg.start)));
+      trav.setAttribute('cx', pt.x); trav.setAttribute('cy', pt.y);
+      ring.setAttribute('cx', pt.x); ring.setAttribute('cy', pt.y);
+      nodes.forEach(function (n, i) {
+        var at = i < segs.length ? segs[i].start : total;
+        n.classList.toggle('on', D >= at - 2);
+      });
+    }
+    rebuilds.push(build); renders.push(render); watch(root);
+    build(); render();
+  });
 })();
