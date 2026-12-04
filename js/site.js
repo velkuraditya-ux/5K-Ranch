@@ -7,6 +7,40 @@
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
 
+  /* ---------- night / day theme ---------- */
+  var THEME_KEY = '5k-theme';
+  var dustRgb = '217,195,148';
+  function currentTheme() { return root.getAttribute('data-theme') === 'day' ? 'day' : 'night'; }
+  function syncTheme() {
+    var day = currentTheme() === 'day';
+    var label = day ? 'Switch to night mode' : 'Switch to day mode';
+    $$('.themeToggle').forEach(function (b) {
+      b.setAttribute('aria-label', label);
+      b.setAttribute('title', label);
+    });
+    var m = $('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', day ? '#f6f1e5' : '#070807');
+    var v = window.getComputedStyle(root).getPropertyValue('--dust-rgb').trim();
+    if (v) dustRgb = v.replace(/\s+/g, '');
+  }
+  function setTheme(t, persist) {
+    if (t === currentTheme()) return;
+    if (!reduce) {
+      root.classList.add('themeFade');
+      window.setTimeout(function () { root.classList.remove('themeFade'); }, 520);
+    }
+    root.setAttribute('data-theme', t);
+    if (persist) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
+    syncTheme();
+  }
+  syncTheme();
+  doc.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.themeToggle')) setTheme(currentTheme() === 'day' ? 'night' : 'day', true);
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === THEME_KEY && (e.newValue === 'day' || e.newValue === 'night')) setTheme(e.newValue, false);
+  });
+
   /* ---------- modals (content kept exactly as in the approved prototype) ---------- */
   var MODALS = {
     speciesModal:
@@ -221,7 +255,7 @@
         if (d.y < -4) { d.y = h + 4; d.x = Math.random() * w; }
         var tw = 0.6 + 0.4 * Math.sin(t / 900 + d.s);
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(217,195,148,' + (d.a * tw).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(' + dustRgb + ',' + (d.a * tw).toFixed(3) + ')';
         ctx.arc(d.x, d.y, d.r, 0, 6.2832);
         ctx.fill();
       }
