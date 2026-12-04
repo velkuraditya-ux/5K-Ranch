@@ -15,3 +15,7 @@ Serve locally with any static server, for example `python3 -m http.server 4173 -
 ## Placeholder images
 
 `images/species-*.jpg` are AI-generated placeholder animal images (shown with a "Placeholder image" chip). Replace them with real 5K photography using the same file names.
+
+## Night and day themes
+
+Night (dark and gold) is the design baseline. Day mode (warm ivory and stone, deep antique gold) is switched with `data-theme="day"` on `<html>`, which overrides the colour variables at the top of `css/site.css`. A head script applies the saved choice (`localStorage` key `5k-theme`) before first paint, falling back to `prefers-color-scheme` on a first visit and to night otherwise. The header toggle (`.themeToggle`) is wired in `js/site.js`.
