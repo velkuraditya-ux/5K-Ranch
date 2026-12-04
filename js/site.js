@@ -317,6 +317,121 @@
   /* ---------- generic detail modal (clickable cards) ---------- */
   var detailEl = null;
   function groupOf(el) { return $$('[data-detail][data-group="' + el.dataset.group + '"]'); }
+  /* detail modal card design: icons, labels and accents are presentation only; the copy comes from the page templates */
+  var ICON = {
+    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    calendar: '<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    share: '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    users: '<circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="9.5" r="2.3"/><path d="M16.5 14.6c2.3 0 3.6 1.4 4 3.9"/>',
+    chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+    branch: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/>',
+    plus: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
+    retire: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+    shield: '<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/>',
+    alert: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17.2v.1"/>',
+    scale: '<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    dna: '<path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12M8.5 7h7M8.5 17h7"/>',
+    leaf: '<path d="M5 19C5 10 10 5 20 4c0 10-5 15-13 15z"/><path d="M5 19c3-5 6-8 10-10"/>',
+    door: '<path d="M6 21V4h12v17M4 21h16"/><circle cx="15" cy="12.5" r=".8"/>',
+    coin: '<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-1-1.600-1.500-2.800-1.500-1.500 0-2.700.8-2.700 2 0 3 5.700 1.500 5.700 4.500 0 1.200-1.200 2-2.800 2-1.300 0-2.400-.6-2.900-1.600M12 6.200v1.500M12 16.300v1.500"/>',
+    tool: '<path d="M14.700 6.300a4 4 0 0 0-5.400 5.200L4 16.800 7.200 20l5.300-5.300a4 4 0 0 0 5.200-5.400l-2.500 2.500-2.200-.5-.5-2.200z"/>',
+    flask: '<path d="M9.500 3.500h5M10.500 3.500v6L5 19a1.500 1.500 0 0 0 1.300 2h11.400A1.500 1.500 0 0 0 19 19l-5.500-9.500v-6"/><path d="M8 15h8"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
+    camera: '<path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
+    globe: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/>',
+    megaphone: '<path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18 9.500c1.200.9 1.200 4.100 0 5M8 14l1 5h2.500l-1-4.500"/>',
+    star: '<path d="M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6-5.300-2.900-5.300 2.900 1.100-6L3.400 9.800l6-.8z"/>',
+    truck: '<path d="M3 6h11v10H3zM14 9h4l3 3.500V16h-7"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/>',
+    hammer: '<path d="M4 20l7-7M9 8l4-4 6 6-4 4zM12.500 6.500l5 5"/><path d="M3 21h8"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.800" cy="6" r="1"/><circle cx="4.800" cy="12" r="1"/><circle cx="4.800" cy="18" r="1"/>',
+    search: '<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500"/>',
+    check: '<circle cx="12" cy="12" r="8.500"/><path d="M8 12.300l2.800 2.800L16.200 9.500"/>',
+    cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8 5.500 5.500 0 0 0-10.700 1.500A3.300 3.300 0 0 0 7 18z"/>'
+  };
+  var DETAIL_UI = {
+    'gen-document': [['doc', 'Identify'], ['calendar', 'Record'], ['share', 'Share'], ['eye', 'Close gaps']],
+    'gen-diversify': [['users', 'Founders'], ['chart', 'Track'], ['branch', 'Lines'], ['share', 'Offer']],
+    'gen-select': [['branch', 'Pair'], ['plus', 'Add'], ['retire', 'Retire'], ['target', 'Goal']],
+    'gen-manage': [['shield', 'Monitor'], ['alert', 'Respond'], ['scale', 'Balance'], ['calendar', 'Review']],
+    'flow-5k': [['heart', 'Care'], ['dna', 'Genetics'], ['leaf', 'Habitat'], ['door', 'Access']],
+    'flow-partners': [['coin', 'Capital'], ['tool', 'Equipment'], ['flask', 'Expertise'], ['link', 'Alignment']],
+    'flow-creators': [['camera', 'Participate'], ['globe', 'Reach'], ['megaphone', 'Awareness'], ['users', 'Growth']],
+    'pt-species': [['heart', 'Support'], ['chart', 'Progress'], ['star', 'Recognition'], ['leaf', 'Restoration']],
+    'pt-ops': [['truck', 'Equipment'], ['tool', 'Expertise'], ['eye', 'In use'], ['star', 'Visibility']],
+    'pt-media': [['camera', 'Produce'], ['users', 'Audience'], ['globe', 'Story'], ['target', 'Goals']],
+    'pt-science': [['flask', 'Research'], ['users', 'Collaborate'], ['shield', 'Credibility'], ['doc', 'Insight']],
+    'ak-auctions': [['hammer', 'Bidding'], ['users', 'Access'], ['shield', 'Trust']],
+    'ak-genetics': [['doc', 'Lines'], ['dna', '5K fit'], ['target', 'Match']],
+    'ak-tools': [['list', 'Listings'], ['eye', 'Detail'], ['users', 'Breeders']],
+    'ak-intel': [['chart', 'Trends'], ['target', 'Pricing'], ['share', 'Shared']],
+    'ak-media': [['doc', 'Coverage'], ['star', 'Spotlights'], ['globe', 'Audience']],
+    'ak-network': [['users', 'Connect'], ['search', 'Find'], ['link', 'Relationships']],
+    'act-handling': [['shield', 'Safe'], ['heart', 'Low stress'], ['check', 'Genuine']],
+    'act-transports': [['truck', 'Journey'], ['cloud', 'Welfare'], ['camera', 'Content']],
+    'act-births': [['heart', 'Season'], ['doc', 'Checks'], ['star', 'Purpose']],
+    'act-breeding': [['branch', 'Pedigree'], ['users', 'Herd'], ['dna', 'Genetics']],
+    'act-habitat': [['leaf', 'Projects'], ['tool', 'Field days'], ['globe', 'Honest']],
+    'act-vet': [['shield', 'Checks'], ['users', 'Team'], ['flask', 'Science']]
+  };
+  var ACCENT = {
+    'flow-5k': 'gold', 'flow-partners': 'copper', 'flow-creators': 'sage',
+    genetics: 'teal', ptypes: 'violet', activities: 'rose', ak: 'blue'
+  };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function iconSvg(name) {
+    var s = doc.createElementNS(SVGNS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('aria-hidden', 'true');
+    s.setAttribute('focusable', 'false');
+    s.innerHTML = ICON[name] || ICON.star;
+    return s;
+  }
+  function decorateDetail(body, id, group) {
+    var ui = DETAIL_UI[id] || [];
+    $$('.dlist li', body).forEach(function (li, i) {
+      li.style.setProperty('--k', i);
+      var u = ui[i] || ['star', 'Point'];
+      var txt = doc.createElement('span');
+      txt.className = 'dtxt';
+      while (li.firstChild) txt.appendChild(li.firstChild);
+      var ico = doc.createElement('span');
+      ico.className = 'dico';
+      ico.appendChild(iconSvg(u[0]));
+      var lab = doc.createElement('span');
+      lab.className = 'dlab';
+      lab.textContent = u[1];
+      var num = doc.createElement('span');
+      num.className = 'dnum';
+      num.setAttribute('aria-hidden', 'true');
+      num.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+      var main = doc.createElement('span');
+      main.className = 'dmain';
+      main.appendChild(lab);
+      main.appendChild(txt);
+      li.appendChild(ico);
+      li.appendChild(main);
+      li.appendChild(num);
+    });
+    $$('.detailMeta span', body).forEach(function (sp, i) {
+      sp.style.setProperty('--k', i);
+      var t = sp.textContent;
+      var c = t.indexOf(':');
+      if (c > 0) {
+        sp.textContent = '';
+        var k = doc.createElement('b');
+        k.textContent = t.slice(0, c + 1);
+        var v = doc.createElement('em');
+        v.textContent = t.slice(c + 1).replace(/^\s+/, '');
+        sp.appendChild(k);
+        sp.appendChild(v);
+        sp.classList.add('kv');
+      }
+    });
+  }
+
   function showDetail(el) {
     var tpl = doc.getElementById('detail-' + el.dataset.detail);
     if (!tpl) return;
@@ -326,7 +441,8 @@
     var body = $('#detailBody');
     body.innerHTML = '';
     body.appendChild(tpl.content.cloneNode(true));
-    $$('.dlist li', body).forEach(function (li, i) { li.style.setProperty('--k', i); });
+    decorateDetail(body, el.dataset.detail, el.dataset.group);
+    $('#detailModal .modalBox').setAttribute('data-acc', ACCENT[el.dataset.detail] || ACCENT[el.dataset.group] || 'gold');
     var g = groupOf(el);
     $('#detailNav').style.display = g.length > 1 ? 'flex' : 'none';
   }
