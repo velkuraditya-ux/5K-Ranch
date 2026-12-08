@@ -19,3 +19,14 @@ Serve locally with any static server, for example `python3 -m http.server 4173 -
 ## Night and day themes
 
 Night (dark and gold) is the design baseline. Day mode (warm ivory and stone, deep antique gold) is switched with `data-theme="day"` on `<html>`, which overrides the colour variables at the top of `css/site.css`. A head script applies the saved choice (`localStorage` key `5k-theme`) before first paint, falling back to `prefers-color-scheme` on a first visit and to night otherwise. The header toggle (`.themeToggle`) is wired in `js/site.js`.
+
+## Hosting on Azure Static Web Apps (not yet live)
+
+The repository is prepared for Azure Static Web Apps via `staticwebapp.config.json` and `.github/workflows/azure-static-web-apps.yml`. No Azure resources or DNS changes have been made yet.
+
+- **Resource to create:** Azure Static Web App on the **Free** plan, in resource group `<RESOURCE_GROUP>` and region `<REGION>` (for example `centralus` or `eastus2`), deploying from the repo root (`/`) with no build step.
+- **Deployment token:** copy the Static Web App deployment token from Azure and store it as a GitHub Actions repository secret named `AZURE_STATIC_WEB_APPS_API_TOKEN` (Repository **Settings -> Secrets and variables -> Actions**). Until this secret is added, the deploy workflow skips cleanly without failing on `main` or pull requests.
+- **Custom domain (`5k-ranch.com`) — not yet done:**
+  1. In the Azure Static Web App, add `5k-ranch.com` (apex) and `www.5k-ranch.com` under **Custom domains**.
+  2. Add the validation `TXT` record and the `ALIAS`/`ANAME` (or `A`) record for the apex and `CNAME` for `www` at the DNS host when ready to cut over from GoDaddy.
+  3. Wait for Azure to validate the records and issue the managed TLS certificate before retiring the old site.
