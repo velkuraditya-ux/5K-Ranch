@@ -502,7 +502,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
 /* animated sliding highlight behind active tab */
 .tabs { position: relative; }
 .tabs .btn { position: relative; z-index: 1; }
-.tabs .tabInd { position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; background: rgba(var(--gold-rgb), .18); border: 1px solid var(--gold); pointer-events: none; transition: left .5s var(--ease), top .5s var(--ease), width .5s var(--ease), height .5s var(--ease); }
+.tabs .tabInd { position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: rgba(var(--gold-rgb), .18); border: 1px solid var(--gold); pointer-events: none; transition: left .5s var(--ease), top .5s var(--ease), width .5s var(--ease), height .5s var(--ease); }
 .tabs.ready .tab.active { background: transparent; }
 
 /* management panes */
@@ -947,3 +947,207 @@ html[data-theme="day"] .heroPhoto { opacity: .16; }
 .photoTile figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 14px 12px; background: linear-gradient(transparent, rgba(0, 0, 0, .9) 70%); font: 0.6875rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #f1eee7; }
 @media (max-width: 900px) { .photoGrid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .photoGrid { grid-template-columns: 1fr; } }
+
+/* ---------- Apple-style Frosted Glass UI ---------- */
+.top.is-scrolled {
+  background: rgba(14, 15, 13, .58) !important;
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .35), inset 0 -1px 0 rgba(255, 255, 255, .06);
+}
+
+.panel, .callout, .accItem, .step, .side, .pager a {
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .095) 0%, rgba(255, 255, 255, .035) 55%, rgba(255, 255, 255, .018) 100%);
+  border: 1px solid rgba(255, 255, 255, .15);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    inset 0 -1px 0 rgba(255, 255, 255, .04);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+.panel.clickable:hover, .accItem:hover, .pager a:hover {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .14) 0%, rgba(var(--gold-rgb), .08) 60%, rgba(255, 255, 255, .03) 100%);
+  border-color: rgba(var(--gold-rgb), .52);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, .45),
+    0 0 0 1px rgba(var(--gold-rgb), .22),
+    inset 0 1px 0 rgba(255, 255, 255, .36);
+}
+
+.species, .card, .photoTile, .storyCard, .harteImg {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, .4),
+    inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+.storyCard, .harteImg {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .03) 100%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+.species:hover, .card:hover, .photoTile:hover, .storyCard:hover {
+  border-color: rgba(var(--gold-rgb), .6);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, .55),
+    0 0 0 1px rgba(var(--gold-rgb), .26),
+    inset 0 1px 0 rgba(255, 255, 255, .34);
+}
+.harteImg::after { border-radius: 14px; border-color: rgba(255, 255, 255, .18); }
+
+/* Frosted glass caption pills & badges over photography */
+.species .photoBadge, .chip {
+  border-radius: 999px;
+  background: rgba(18, 20, 18, .48);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 14px rgba(0, 0, 0, .3);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+}
+
+.modalBox {
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(26, 27, 24, .78) 0%, rgba(14, 15, 13, .84) 100%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, .72),
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 -1px 0 rgba(255, 255, 255, .05);
+  backdrop-filter: blur(32px) saturate(185%);
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+}
+#detailModal .modalBox::before {
+  left: 26px;
+  right: 26px;
+  top: 0;
+  border-radius: 0 0 4px 4px;
+}
+.spFig, .videoBox { border-radius: 16px; border: 1px solid rgba(255, 255, 255, .16); }
+.spThumb { border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); }
+.spThumb.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 6px 18px rgba(var(--gold-rgb), .35); }
+
+.dlist li, .hstep, .tn, .tb {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.detailMeta span { border-radius: 999px; }
+
+/* Apple-style frosted glass pill buttons, tabs & chips */
+.btn, .tab, .chips span, .chips .chipBtn {
+  border-radius: 999px;
+}
+.btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .04) 100%);
+  border: 1px solid rgba(255, 255, 255, .2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .28);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+.btn:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .18) 0%, rgba(var(--gold-rgb), .14) 100%);
+  border-color: rgba(var(--gold-rgb), .7);
+  box-shadow: 0 10px 26px rgba(var(--gold-rgb), .24), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.btn.primary {
+  background: linear-gradient(180deg, rgba(224, 198, 146, .95) 0%, rgba(182, 154, 100, .92) 100%);
+  border-color: rgba(255, 245, 220, .55);
+  box-shadow: 0 10px 28px rgba(var(--gold-rgb), .34), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.chips span, .chips .chipBtn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .035) 100%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .24);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* Frosted glass form fields */
+.modal form input, .modal form select, .modal form textarea {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25);
+  backdrop-filter: blur(12px);
+}
+
+/* Day theme Apple frosted glass */
+html[data-theme="day"] .top.is-scrolled {
+  background: rgba(248, 244, 234, .68) !important;
+  border-bottom: 1px solid rgba(160, 126, 54, .2);
+  box-shadow: 0 8px 28px rgba(50, 38, 16, .08), inset 0 -1px 0 rgba(255, 255, 255, .75);
+}
+html[data-theme="day"] .panel,
+html[data-theme="day"] .callout,
+html[data-theme="day"] .accItem,
+html[data-theme="day"] .step,
+html[data-theme="day"] .side,
+html[data-theme="day"] .pager a,
+html[data-theme="day"] .storyCard,
+html[data-theme="day"] .harteImg {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .72) 0%, rgba(255, 251, 242, .48) 100%);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 10px 30px rgba(60, 45, 20, .09), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+html[data-theme="day"] .species,
+html[data-theme="day"] .card,
+html[data-theme="day"] .photoTile {
+  border-color: rgba(255, 255, 255, .75);
+  box-shadow: 0 12px 32px rgba(60, 45, 20, .14);
+}
+html[data-theme="day"] .modalBox {
+  background: linear-gradient(160deg, rgba(255, 253, 248, .82) 0%, rgba(246, 241, 229, .86) 100%);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 28px 80px rgba(40, 30, 12, .22), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+html[data-theme="day"] .btn,
+html[data-theme="day"] .chips span,
+html[data-theme="day"] .chips .chipBtn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 252, 245, .52) 100%);
+  border-color: rgba(160, 126, 54, .28);
+  box-shadow: 0 4px 16px rgba(60, 45, 20, .08), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+
+/* 3D glass tilt + specular light sheen */
+.panel.clickable, .species, .storyCard, .card, .photoTile {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
+}
+.panel.clickable.is-tilting, .species.is-tilting, .storyCard.is-tilting, .card.is-tilting, .photoTile.is-tilting {
+  transition: transform .08s linear, border-color .25s, box-shadow .25s;
+}
+.photoTile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .18), transparent 65%);
+}
+.photoTile:hover::after { opacity: 1; }
+.species::after, .panel.clickable::before, .card::before, .storyCard::before {
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .16), rgba(var(--gold-rgb), .12) 38%, transparent 70%);
+}
+
+/* Custom 5K Ranch logo cursor */
+html, body {
+  cursor: url('../images/cursor-5k.png') 16 16, auto;
+}
+a, button, [role="button"], .species, .card, .panel.clickable, .spThumb, .accQ, .tab, .chipBtn, select {
+  cursor: url('../images/cursor-5k.png') 16 16, pointer;
+}
+input, textarea {
+  cursor: text;
+}
+
+
+
+

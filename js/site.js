@@ -216,14 +216,29 @@
     targets.forEach(function (t) { t.classList.add('is-in'); });
   }
 
-  /* ---------- pointer spotlight ---------- */
+  /* ---------- pointer spotlight + 3D Apple glass tilt ---------- */
   if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    var tiltSel = '.panel.clickable, .species, .storyCard, .card, .photoTile';
     doc.addEventListener('pointermove', function (e) {
-      var el = e.target.closest && e.target.closest('.panel, .species, .storyCard, .card');
+      var el = e.target.closest && e.target.closest('.panel, .species, .storyCard, .card, .photoTile');
       if (!el) return;
       var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      var x = e.clientX - r.left;
+      var y = e.clientY - r.top;
+      el.style.setProperty('--mx', x + 'px');
+      el.style.setProperty('--my', y + 'px');
+      if (el.matches(tiltSel)) {
+        var rx = ((y / r.height) - 0.5) * -9;
+        var ry = ((x / r.width) - 0.5) * 9;
+        el.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-6px) scale(1.015)';
+        el.classList.add('is-tilting');
+      }
+    }, { passive: true });
+    doc.addEventListener('pointerout', function (e) {
+      var el = e.target.closest && e.target.closest(tiltSel);
+      if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+      el.style.transform = '';
+      el.classList.remove('is-tilting');
     }, { passive: true });
   }
 
