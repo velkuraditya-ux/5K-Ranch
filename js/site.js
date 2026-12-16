@@ -296,6 +296,21 @@
     body.innerHTML = '';
     if (tpl) body.appendChild(tpl.content.cloneNode(true));
     spIndex = species.indexOf(c);
+    var mainImg = $('.spFig img', body);
+    var thumbs = $$('.spThumb', body);
+    if (mainImg && thumbs.length) {
+      thumbs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-src');
+          if (!src) return;
+          mainImg.src = src;
+          mainImg.classList.add('noKb');
+          thumbs.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+    }
   }
   function stepSpecies(dir) {
     var v = visibleSpecies();
@@ -345,6 +360,19 @@
     doc.addEventListener('click', function (e) {
       if (e.target.closest('#spPrev')) stepSpecies(-1);
       if (e.target.closest('#spNext')) stepSpecies(1);
+      var jump = e.target.closest('[data-species-jump]');
+      if (jump) {
+        var target = $('.species[data-key="' + jump.getAttribute('data-species-jump') + '"]');
+        if (target) {
+          if (target.hidden) {
+            var allBtn = $('[data-filter="all"]');
+            if (allBtn) allBtn.click();
+          }
+          target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          showSpecies(target);
+          openModal('speciesModal');
+        }
+      }
     });
   }
 
@@ -897,8 +925,13 @@
   $$('.card, .species').forEach(function (c) { c.appendChild(emblemUse('cardEmb')); });
   $$('.btn.primary').forEach(function (b) { b.insertBefore(emblemUse('btnEmb'), b.firstChild); });
 
-  /* ---------- one page watermark, tied to scroll, carried across pages ---------- */
+  /* ---------- static centered page watermark ---------- */
   var wm = $('.pageWm');
+  if (wm) {
+    try { sessionStorage.removeItem('5k-wm'); } catch (e) {}
+    wm.style.transform = '';
+  }
+  if (false) {
   var WM_KEY = '5k-wm';
   var ROT_PER_PX = 0.09;
   var wmState = null;
@@ -948,6 +981,7 @@
     }
     window.addEventListener('pagehide', wmSave);
     doc.addEventListener('visibilitychange', function () { if (doc.visibilityState === 'hidden') wmSave(); });
+  }
   }
 
   /* ---------- page transitions (fallback when View Transitions are unavailable) ---------- */

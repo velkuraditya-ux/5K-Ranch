@@ -228,7 +228,7 @@ h1.pt { font-size: 2.875rem; line-height: 1.05; margin: 10px 0; }
 
 /* ---------- species ---------- */
 .tabs { display: flex; flex-wrap: wrap; gap: 9px; margin: 24px 0; }
-.speciesGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.speciesGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .species { position: relative; min-height: 340px; border: 1px solid var(--line); overflow: hidden; cursor: pointer; background: var(--surface); padding: 0; text-align: left; color: inherit; display: block; width: 100%; transition: border-color .4s, transform .5s var(--ease), box-shadow .5s, opacity .3s; }
 .species::before { content: "5K"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4.25rem; color: rgba(var(--hl-rgb), .05); transition: transform .8s var(--ease), color .5s; }
 .species .horns { position: absolute; left: 50%; top: 12%; width: 44%; max-width: 190px; height: auto; transform: translateX(-50%); color: var(--gold); opacity: .8; transition: transform .8s var(--ease), opacity .5s, filter .5s; }
@@ -429,13 +429,13 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
 .tiles.t2 { grid-template-columns: repeat(2, 1fr); }
 
 /* species cards with photos */
-.speciesGrid { gap: 18px; }
+.speciesGrid { gap: 14px; }
 .species { min-height: 0; aspect-ratio: 4 / 3; background: var(--surface); }
 .species::before { content: none; }
 .species .spImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.92) brightness(.9); }
 .species:hover .spImg { transform: scale(1.07); filter: saturate(1.05) brightness(1); }
-.species .speciesCap { padding: 22px 20px 18px; background: linear-gradient(transparent, rgba(0, 0, 0, .92) 70%); }
-.species h3 { font-size: 1.5rem; }
+.species .speciesCap { padding: 16px 14px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .92) 70%); }
+.species h3 { font-size: 1.2rem; }
 .chip { position: absolute; z-index: 2; right: 12px; top: 12px; font: .5625rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 238, 231, .8); background: rgba(0, 0, 0, .55); border: 1px solid rgba(255, 255, 255, .22); padding: 5px 8px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .spBody { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; margin-top: 20px; align-items: start; }
 .spFig { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--surface); }
@@ -813,7 +813,7 @@ html.intro .hero h1 .ln > span, html.intro .hero .rule, html.intro .phead .rule,
 @keyframes introScale { 0% { transform: scale(.82); } 100% { transform: scale(1); } }
 
 /* 2. one watermark, tied to scroll */
-.pageWm { position: fixed; left: 50%; top: 0; z-index: 60; width: min(86vh, 56rem); aspect-ratio: 1; height: auto; opacity: var(--wm-op); mix-blend-mode: var(--wm-blend); pointer-events: none; transform: translate3d(-50%, 50vh, 0) translateY(-50%); will-change: transform; }
+.pageWm { position: fixed; left: 50%; top: 50%; z-index: 60; width: min(86vh, 56rem); aspect-ratio: 1; height: auto; opacity: var(--wm-op); mix-blend-mode: var(--wm-blend); pointer-events: none; transform: translate(-50%, -50%) !important; }
 
 .cardEmb { height: 2.6rem; }
 .btnEmb { height: 1.3em; }
@@ -910,3 +910,40 @@ html[data-theme="day"] .panel .num { color: rgba(var(--gold-rgb), .9); }
   .header { gap: 12px; padding-inline: 14px; }
   .header > .btn.primary, .header > .btn.primary:has(.btnEmb) { display: none; }
 }
+
+/* species photo gallery & site-wide ranch photography */
+.spGalleryWrap { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.spGalleryHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.spGalleryHead .eyebrow { margin: 0; }
+.spGalleryCount { font: 0.75rem var(--sans); color: var(--muted); }
+.spGallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
+.spThumb { position: relative; padding: 0; border: 1px solid var(--line); background: var(--surface); aspect-ratio: 4 / 3; overflow: hidden; cursor: pointer; transition: border-color .25s, transform .25s var(--ease); }
+.spThumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spThumb:hover, .spThumb:focus-visible { border-color: var(--gold); transform: translateY(-2px); outline: none; }
+.spThumb.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.spFig img.noKb { animation: none; }
+.species .photoBadge { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 4px 9px; font: 0.625rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #f1eee7; background: rgba(7, 8, 7, .72); border: 1px solid rgba(217, 195, 148, .35); backdrop-filter: blur(4px); }
+
+/* site-wide ranch photo backdrops */
+.heroPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; opacity: .24; filter: saturate(.85) contrast(1.05); pointer-events: none; }
+html[data-theme="day"] .heroPhoto { opacity: .16; }
+.card.hasPhoto { background-size: cover; background-position: center; color: #f1eee7; --text: #f1eee7; --ink: #fff; --muted: #d6d1c6; --gold: #d9c394; }
+.card.hasPhoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 8, 7, .35) 0%, rgba(7, 8, 7, .88) 100%); z-index: 0; transition: opacity .4s; }
+.card.hasPhoto:hover::after { opacity: .82; }
+.card.hasPhoto > * { position: relative; z-index: 1; }
+.card.hasPhoto .horns { z-index: 1; opacity: .35; }
+
+/* clickable hero species chips */
+.chips .chipBtn { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 0.6875rem var(--sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: border-color .25s, color .25s, background .25s, transform .25s var(--ease); }
+.chips .chipBtn:hover, .chips .chipBtn:focus-visible { border-color: var(--gold); color: var(--gold-hi); background: rgba(var(--gold-rgb), .12); transform: translateY(-2px); outline: none; }
+
+
+
+/* ranch photo bands on inner pages */
+.photoGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+.photoTile { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--surface); }
+.photoTile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.92) brightness(.9); }
+.photoTile:hover img { transform: scale(1.06); filter: saturate(1.05) brightness(1); }
+.photoTile figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 14px 12px; background: linear-gradient(transparent, rgba(0, 0, 0, .9) 70%); font: 0.6875rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #f1eee7; }
+@media (max-width: 900px) { .photoGrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .photoGrid { grid-template-columns: 1fr; } }
