@@ -306,6 +306,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
 .status:empty { opacity: 0; }
 .status.show { animation: rise .6s var(--ease); }
 .modalBox .btn.primary { margin-top: 18px; }
+.cognitoWrap { margin-top: 18px; min-height: 180px; border-radius: 16px; overflow: hidden; transition: opacity .35s var(--ease); }
+.cognitoWrap .cog-cognito { --background-color: transparent; }
+.cognitoLoading { font: 0.875rem/1.5 var(--sans); color: var(--muted); padding: 28px 16px; text-align: center; border: 1px dashed var(--line); border-radius: 14px; }
+.cognitoFallback { margin-top: 14px; margin-bottom: 0; }
 .lock { overflow: hidden; }
 
 /* ---------- reveal ---------- */

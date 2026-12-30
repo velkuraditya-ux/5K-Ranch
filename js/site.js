@@ -41,12 +41,11 @@
     if (e.key === THEME_KEY && (e.newValue === 'day' || e.newValue === 'night')) setTheme(e.newValue, false);
   });
 
-  /* ---------- modals (content kept exactly as in the approved prototype) ---------- */
+  /* ---------- modals ---------- */
   var MODALS = {
     speciesModal:
       '<div class="modalHead"><div><div class="eyebrow">5K Species Program</div><h2 id="speciesName">Species</h2></div><button type="button" class="btn close">Close</button></div>' +
       '<div id="speciesBody"></div>' +
-      '<p class="lead sm">Developer concept: each species gets a dedicated page with conservation status, native range, herd overview, breeding objectives, pedigrees, sire and dam lines, offspring, project updates, media and qualified live-sale inquiries.</p>' +
       '<button type="button" class="btn primary" data-open="geneticsModal">Ask About This Program</button>' +
       '<div class="modalNav"><button type="button" class="btn" id="spPrev">\u2190 Previous species</button><button type="button" class="btn" id="spNext">Next species \u2192</button></div>',
     detailModal:
@@ -59,37 +58,56 @@
       '<p class="note">If the video does not load here, open it on YouTube: <a class="gold" id="videoLink" target="_blank" rel="noopener" href="#">Watch on YouTube</a></p>',
     creatorModal:
       '<div class="modalHead"><div><div class="eyebrow">Creator Collaboration</div><h2>COME DO THE WORK.</h2></div><button type="button" class="btn close">Close</button></div>' +
-      '<form novalidate><div class="formGrid">' +
-      '<label>Name<input name="name" placeholder="Name" autocomplete="name"></label>' +
-      '<label>Platform / Channel<input name="platform" placeholder="YouTube, TikTok, Instagram..."></label>' +
-      '<label>Audience Size<input name="audience" placeholder="Approximate reach"></label>' +
-      '<label>Channel URL<input name="url" placeholder="Your channel or profile"></label>' +
-      '<label class="full">What interests you?<select name="interest"><option>Rare species &amp; genetics</option><option>Animal handling / daily work</option><option>Veterinary / transport</option><option>Hartebeest return</option><option>Conservation documentary</option><option>Other</option></select></label>' +
-      '<label class="full">Pitch<textarea name="pitch" rows="4" placeholder="What would you like to create with 5K?"></textarea></label>' +
-      '</div><button type="submit" class="btn primary submit">Request Collaboration</button><div class="status" role="status" aria-live="polite"></div></form>',
+      '<div class="cognitoWrap" data-cognito="creatorModal"><div class="cognitoLoading">Loading form\u2026</div></div>' +
+      '<p class="note cognitoFallback">Having trouble with the form? <a class="gold" href="https://www.cognitoforms.com/_5kServices/_5KRanchCreatorCollaboration" target="_blank" rel="noopener">Open it in a new tab \u2197</a></p>',
     partnerModal:
       '<div class="modalHead"><div><div class="eyebrow">Corporate Partnerships</div><h2>BUILD SOMETHING THAT MATTERS.</h2></div><button type="button" class="btn close">Close</button></div>' +
       '<p class="sans muted">No sponsorship packages. No published tiers. No predetermined funding amount. Tell us what your organization wants to accomplish and we\'ll explore what we can build together.</p>' +
-      '<form novalidate><div class="formGrid">' +
-      '<label>Organization<input name="org" placeholder="Company" autocomplete="organization"></label>' +
-      '<label>Name / Title<input name="name" placeholder="Name and role"></label>' +
-      '<label>Industry<input name="industry" placeholder="Automotive, apparel, technology..."></label>' +
-      '<label>Website<input name="site" placeholder="Company website"></label>' +
-      '<label class="full">How would you like to participate?<select name="how"><option>Funding</option><option>Products / Equipment</option><option>Services / Expertise</option><option>Media / Distribution</option><option>Combination</option></select></label>' +
-      '<label class="full">What would make this partnership successful for your organization?<textarea name="success" rows="4"></textarea></label>' +
-      '</div><button type="submit" class="btn primary submit">Request Partnership Conversation</button><div class="status" role="status" aria-live="polite"></div></form>',
+      '<div class="cognitoWrap" data-cognito="partnerModal"><div class="cognitoLoading">Loading form\u2026</div></div>' +
+      '<p class="note cognitoFallback">Having trouble with the form? <a class="gold" href="https://www.cognitoforms.com/f/wgw_rsjYJESNPKqDKfK6BA/69" target="_blank" rel="noopener">Open it in a new tab \u2197</a></p>',
     geneticsModal:
       '<div class="modalHead"><div><div class="eyebrow">5K Elite Genetics</div><h2>QUALIFIED GENETICS INQUIRY.</h2></div><button type="button" class="btn close">Close</button></div>' +
-      '<form novalidate><div class="formGrid">' +
-      '<label>Name<input name="name" autocomplete="name"></label>' +
-      '<label>Ranch / Organization<input name="org" autocomplete="organization"></label>' +
-      '<label>Species<select name="species"><option>Greater Kudu</option><option>Sable</option><option>Hartebeest</option><option>Scimitar Oryx</option><option>Dama Gazelle</option><option>Other</option></select></label>' +
-      '<label>Email<input name="email" type="email" autocomplete="email"></label>' +
-      '<label class="full">Breeding objectives<textarea name="goals" rows="4"></textarea></label>' +
-      '</div><button type="submit" class="btn primary submit">Request Information</button><div class="status" role="status" aria-live="polite"></div></form>'
+      '<div class="cognitoWrap" data-cognito="geneticsModal"><div class="cognitoLoading">Loading form\u2026</div></div>' +
+      '<p class="note cognitoFallback">Having trouble with the form? <a class="gold" href="https://www.cognitoforms.com/_5kServices/_5KRanchGeneticsInquiry" target="_blank" rel="noopener">Open it in a new tab \u2197</a></p>'
   };
   var BOXCLS = { speciesModal: 'wide', detailModal: 'xl', videoModal: 'xl' };
-  var SUBMITTED = 'Prototype captured. In the live build this will route into the 5K CRM / qualification workflow.';
+  var COGNITO_KEY = 'wgw_rsjYJESNPKqDKfK6BA';
+  var COGNITO_FORMS = {
+    creatorModal: '71',
+    partnerModal: '69',
+    geneticsModal: '72'
+  };
+  function mountCognito(id, modalEl) {
+    var formId = COGNITO_FORMS[id];
+    if (!formId) return;
+    var wrap = $('.cognitoWrap', modalEl);
+    if (!wrap || wrap.dataset.mounted === '1') return;
+    wrap.dataset.mounted = '1';
+    var loading = $('.cognitoLoading', wrap);
+    var markReady = function () {
+      if (wrap.classList.contains('is-ready')) return;
+      wrap.classList.add('is-ready');
+      if (loading) loading.remove();
+    };
+    if ('MutationObserver' in window) {
+      var obs = new MutationObserver(function () {
+        if ($('.cog-cognito, iframe, form', wrap)) {
+          markReady();
+          obs.disconnect();
+        }
+      });
+      obs.observe(wrap, { childList: true, subtree: true });
+    }
+    var s = doc.createElement('script');
+    s.src = 'https://www.cognitoforms.com/f/seamless.js';
+    s.setAttribute('data-key', COGNITO_KEY);
+    s.setAttribute('data-form', formId);
+    s.async = true;
+    s.onerror = function () {
+      if (loading) loading.textContent = 'Could not load the embedded form. Use the link below to open it directly.';
+    };
+    wrap.appendChild(s);
+  }
 
   Object.keys(MODALS).forEach(function (id) {
     var m = doc.createElement('div');
@@ -115,6 +133,7 @@
     next.setAttribute('aria-hidden', 'false');
     root.classList.add('lock');
     next.scrollTop = 0;
+    mountCognito(id, next);
     var box = $('.modalBox', next);
     var first = $('input, select, textarea, .btn.primary', box) || $('.close', box);
     window.setTimeout(function () { if (first) first.focus({ preventScroll: true }); }, 120);
@@ -137,16 +156,6 @@
     var closer = e.target.closest('.modal .close');
     if (closer) { closeModal(closer.closest('.modal')); return; }
     if (e.target.classList && e.target.classList.contains('modal')) closeModal(e.target);
-  });
-  doc.addEventListener('submit', function (e) {
-    var form = e.target.closest('.modal form');
-    if (!form) return;
-    e.preventDefault();
-    var st = $('.status', form);
-    st.classList.remove('show');
-    void st.offsetWidth;
-    st.textContent = SUBMITTED;
-    st.classList.add('show');
   });
   doc.addEventListener('keydown', function (e) {
     var m = $('.modal.open');
@@ -550,7 +559,7 @@
     if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); d.click(); }
   });
 
-  /* ---------- management tabs (panes keep the prototype copy) ---------- */
+  /* ---------- management tabs ---------- */
   var mTabs = $$('[data-management]');
   if (mTabs.length) {
     var panes = $$('.mpane');
